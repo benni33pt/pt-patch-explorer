@@ -2,9 +2,8 @@
   "patches": [
     {
       "id": "patch_2026_12_28",
-      "label": "patch_2026_12_28 (vs baseline_2026_12_21)",
-      "generatedAt": "2026-12-28T23:00:09.526Z",
-      "itemCount": 626
+      "title": "Dec 28, 2026 Update",
+      "generatedAt": "2026-12-28T23:10:32.291Z"
     }
   ]
 }

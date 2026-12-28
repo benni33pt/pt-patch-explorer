@@ -1,235 +1,53 @@
 {
   "patchId": "patch_2026_12_28",
-  "from": "baseline_2026_12_21",
-  "to": "patch_2026_12_28",
-  "generatedAt": "2026-12-28T23:00:09.526Z",
+  "title": "Dec 28, 2026 Update",
+  "fromLabel": "Dec 21, 2026",
+  "generatedAt": "2026-12-28T23:10:32.291Z",
   "counts": {
-    "uniqueItems": 626,
-    "crownedFolded": 57,
-    "enNew": 286,
-    "enLive": 122,
-    "krTeasers": 218,
-    "linkedIcons": 217,
     "galleryIcons": 381,
-    "cardAlbums": 16,
-    "cards": 128,
-    "spritesAdded": 1165,
-    "stringsAdded": 1562
+    "currentItems": 405,
+    "futureItems": 218,
+    "albums": 16,
+    "bgmAdded": 3,
+    "remBgm": 2,
+    "remBundles": 2,
+    "remSprites": 0,
+    "remStrings": 31
   },
   "seasonTitle": "Memories of 2026 and Kaia in 2027",
-  "bgm": {
-    "added": [
-      "bgm_auld_lang_syne_01",
-      "bgm_square_2027happynewyear",
-      "bgm_square_2027happynewyear_02"
-    ],
-    "removed": [
-      "bgm_event_frost_dragon",
-      "bgm_event_orgelvillage"
-    ]
+  "hasExcavation": true,
+  "currentByCat": {
+    "Furniture": 51,
+    "Pets & Eggs": 16,
+    "Vehicles": 10,
+    "Houses": 8,
+    "Gacha, Boxes & Event Items": 21,
+    "Sets & Packages": 15,
+    "Ores & Gathering": 21,
+    "My Farm Seeds & Crops": 6,
+    "Name Tags & Badges": 15,
+    "NPCs": 8,
+    "Costumes & Equip": 177,
+    "Tools & Hand Items": 12,
+    "Food & Dishes": 5,
+    "Insects & Critters": 10,
+    "Fish": 30
   },
-  "byTheme": {
-    "hotspring": {
-      "count": 94,
-      "samples": [
-        "Hot Spring Bedding",
-        "Hot Spring Bench",
-        "Hot Spring Seat Cushion",
-        "Malatang Low Dining Table",
-        "Hot Spring Reception Counter"
-      ],
-      "kr": false
-    },
-    "mecha_dragon": {
-      "count": 13,
-      "samples": [
-        "Dragon Commander Chair",
-        "Mecha Tactical Briefing Table",
-        "Mecha Security Partition",
-        "Dragon Operations Base Flag",
-        "Origin Mecha Dragon"
-      ],
-      "kr": false
-    },
-    "black_sea": {
-      "count": 14,
-      "samples": [
-        "Darkness Chair",
-        "Darkness Table",
-        "Black Sea Bottle Aquarium (XL)",
-        "Blue Wraith Candlestick",
-        "Wraith's Treasure Chest"
-      ],
-      "kr": false
-    },
-    "blue_moon": {
-      "count": 16,
-      "samples": [
-        "Moonlit Forest Swing",
-        "Blue Moon Oath Teddy Bear",
-        "Moon Fragment Pavilion",
-        "Blue Moon Display Stand",
-        "Blue Moon Oath Season"
-      ],
-      "kr": false
-    },
-    "popping_planet": {
-      "count": 11,
-      "samples": [
-        "Alien Lounge Sofa",
-        "Popping Planet Teddy Bear",
-        "Beep-Boop Space Aquarium (XL)",
-        "Space Signal Portal",
-        "Bubbly Space Photo Zone"
-      ],
-      "kr": false
-    },
-    "kr_chocolate": {
-      "count": 85,
-      "samples": [
-        "Bonbon Bear Sofa",
-        "Bonbon Chocolat Counter",
-        "Chocolat Castle Pillar",
-        "Chocolat Castle Partition",
-        "Chocolat Castle Gate"
-      ],
-      "kr": true
-    },
-    "kr_penthouse": {
-      "count": 32,
-      "samples": [
-        "Luxury Large Dining Table",
-        "Walnut Side Table",
-        "Lady Tea Table",
-        "Luxury Glass Door",
-        "Luxury Solid Wood Door"
-      ],
-      "kr": true
-    },
-    "general": {
-      "count": 132,
-      "samples": [
-        "Hologram Critter Terrarium",
-        "Rainbow Bunny",
-        "White Lion King",
-        "Pink Burst Mini Car",
-        "Dark Shadow Mini Car"
-      ],
-      "kr": false
-    },
-    "kr_seollal": {
-      "count": 44,
-      "samples": [
-        "Baby Sheep Pet Egg",
-        "Baby Sheep Pet 1",
-        "Baby Sheep Pet 2",
-        "Baby Sheep Pet 3",
-        "Baby Sheep Pet 4"
-      ],
-      "kr": true
-    },
-    "winter_cotton": {
-      "count": 39,
-      "samples": [
-        "White Fluffy Teddy",
-        "Pink Fluffy Teddy",
-        "Yellow Fluffy Teddy",
-        "Sky Blue Fluffy Teddy",
-        "Lavender Fluffy Teddy"
-      ],
-      "kr": false
-    },
-    "face_dump": {
-      "count": 4,
-      "samples": [
-        "Face Dump #1 Draw",
-        "Face Dump #2 Draw"
-      ],
-      "kr": false
-    },
-    "cards": {
-      "count": 5,
-      "samples": [
-        "Wild Card (Permanent)",
-        "Wild Card (Season)",
-        "Contains 1 Wild Card.",
-        "\"Happy\" Superstar",
-        "Exchange them for cards of your choice in the Card Collection Event!"
-      ],
-      "kr": false
-    },
-    "fortune": {
-      "count": 73,
-      "samples": [
-        "Three-Leaf Clover Seed",
-        "Four-Leaf Clover Seed",
-        "Three-Leaf Clover",
-        "Four-Leaf Clover",
-        "Prophet"
-      ],
-      "kr": false
-    },
-    "kr_other": {
-      "count": 57,
-      "samples": [
-        "Rainbow Carrot Seed",
-        "Rainbow Carrot",
-        "Smooth-Sailing Superstar",
-        "Artist Dance (1 Type)",
-        "Artist Dance Placeholder Description"
-      ],
-      "kr": true
-    },
-    "newyear2027": {
-      "count": 4,
-      "samples": [
-        "2027",
-        "2027 New Year's Glasses",
-        "2027 New Year's Hat",
-        "2027 Fireworks"
-      ],
-      "kr": false
-    },
-    "excavation_qol": {
-      "count": 3,
-      "samples": [
-        "Your achievement level is too low to use this feature.\\nPlease level up and try again.",
-        "Novice Excavator",
-        "Expert Excavator"
-      ],
-      "kr": false
-    }
-  },
-  "excavation": [
-    [
-      "3700005",
-      "Novice Excavator",
-      "Use a shovel to dig up buried items."
-    ],
-    [
-      "3700006",
-      "Expert Excavator",
-      "Tier 2 in the 3700xxx Excavation Challenge series"
-    ],
-    [
-      "icon",
-      "icon_achieve_excavation.png",
-      "Added to achievement texture bundle beside dig & craft"
-    ],
-    [
-      "35977",
-      "Achievement Level Gate",
-      "Your achievement level is too low to use this feature.\\nPlease level up and try again."
-    ]
-  ],
-  "qolCounts": {
-    "bagCategories": 47,
-    "sortOptions": 20,
-    "petCategories": 35,
-    "gearStats": 116
-  },
-  "collages": [
-    "collages/highlights.png",
-    "collages/catalog_grid.png"
-  ]
+  "futureByCat": {
+    "Furniture": 47,
+    "Pets & Eggs": 10,
+    "Vehicles": 5,
+    "Houses": 6,
+    "Gacha, Boxes & Event Items": 8,
+    "Food & Dishes": 6,
+    "Insects & Critters": 12,
+    "Ores & Gathering": 5,
+    "Birds": 5,
+    "My Farm Seeds & Crops": 20,
+    "Name Tags & Badges": 4,
+    "Dances & Emotes": 2,
+    "NPCs": 11,
+    "Costumes & Equip": 73,
+    "Tools & Hand Items": 4
+  }
 }
