@@ -572,6 +572,9 @@
         </button>`;
 
       const hasKo = DATA.ko && Object.keys(DATA.ko).length > 0;
+      const heroNotes = [];
+      if (hasKo) heroNotes.push('Unreleased items are translated from Korean game files (official English names may differ).');
+      heroNotes.push('Entries without icons appear as text-only.');
       app.innerHTML = `
         <section class="hero">
           <div class="hero-top">
@@ -579,7 +582,7 @@
             <span class="sec-count">since ${esc(DATA.meta.fromLabel)}</span>
           </div>
           <div class="hero-sub">${DATA.gallery.length} new sprites · ${nowItems.length} current items · ${futureItems.length} future items${remC.total ? ` · ${remC.total} removed` : ''}</div>
-          ${hasKo ? '<div class="hero-note">Note: Unreleased future items are translated from Korean game files — official English names may differ when released.</div>' : ''}
+          <div class="hero-note">${heroNotes.join(' ')}</div>
         </section>
 
         <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-mint)"></span>This Update</h2><span class="sec-count">Tap any section</span></div>
