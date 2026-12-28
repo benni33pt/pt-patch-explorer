@@ -186,11 +186,17 @@
     .view-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Collapsible Group */
-    .cat-group { margin-bottom: 20px; }
+    .cat-group { margin-bottom: 10px; }
+    .cat-group[open] { margin-bottom: 20px; }
     .cat-summary {
       list-style: none; display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 4px; cursor: pointer; user-select: none; margin-bottom: 10px;
+      padding: 13px 16px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+      cursor: pointer; user-select: none;
+      transition: background 140ms ease, border-color 140ms ease;
     }
+    .cat-summary:hover { background: var(--bg-card-hover); border-color: var(--border-specular); }
+    details[open] > .cat-summary { margin-bottom: 12px; }
     .cat-summary::-webkit-details-marker { display: none; }
     .cat-summary-left { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 16px; font-weight: 600; }
     .cat-chev { color: var(--text-muted); transition: transform 180ms ease; flex-shrink: 0; }
@@ -329,7 +335,7 @@
       kr_chocolate:   { title: 'Chocolate Kingdom / Valentine\'s', desc: '초콜릿 킹덤, 봉봉 베어 랜드, 쇼콜라 캐슬, 12 chocolate critters & farm crops.', group: 'kr' },
       kr_seollal:     { title: 'Seollal / Lunar New Year [2.36]', desc: '5 Snow Magpie birds, 8 Baby Sheep pets & colored wool, Hanbok & holiday dishes.', group: 'kr' },
       kr_penthouse:   { title: 'Grand Penthouse & Luxury Decor', desc: 'Luxury walnut/gold/glass furniture, Grand Penthouse Heli & Lady Teatime.', group: 'kr' },
-      kr_other:       { title: 'Other Korean Teasers', desc: 'Early Korean hairstyles, faces, rainbow carrot & superstar badges.', group: 'kr' }
+      kr_other:       { title: 'Other Future Items', desc: 'Early unlocalized hairstyles, faces, rainbow carrot & superstar badges.', group: 'kr' }
     };
 
     const GAL_LABELS = {
@@ -370,7 +376,7 @@
         artWrap.classList.add('hidden');
       }
       document.getElementById('mTitle').textContent = item.name;
-      const stTxt = item.status === 'new' ? 'Brand New' : item.status === 'live_en' ? 'Newly Localized' : item.status === 'kr' ? 'Korean Teaser' : item.status === 'removed' ? 'Removed' : 'Sprite';
+      const stTxt = item.status === 'new' ? 'Current Patch' : item.status === 'live_en' ? 'Current Patch' : item.status === 'kr' ? 'Future (Datamined)' : item.status === 'removed' ? 'Removed' : 'Sprite';
       document.getElementById('mSub').textContent = [item.cat, item.slot, stTxt, item.crowned ? 'Crowned variant included' : ''].filter(Boolean).join(' · ');
 
       const loreEl = document.getElementById('mLore');
@@ -428,7 +434,7 @@
             ${textOnly.map(it => `
               <button type="button" class="clean-row" data-open="${esc(it.key)}">
                 <span class="row-name">${esc(it.name)}</span>
-                <span class="row-meta">${esc(it.slot || (it.crowned ? '+Crowned' : (it.status === 'kr' ? 'KR' : '')))}</span>
+                <span class="row-meta">${esc(it.slot || (it.crowned ? '+Crowned' : (it.status === 'kr' ? 'Future' : '')))}</span>
               </button>`).join('')}
           </div>` : ''}`;
     }
@@ -593,13 +599,13 @@
         </div>
 
         ${liveThemes.length ? `
-          <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-mint)"></span>Events &amp; Draws</h2><span class="sec-count">${liveThemes.length} themes</span></div>
+          <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-mint)"></span>Current Patch · Events &amp; Draws</h2><span class="sec-count">${liveThemes.length} themes</span></div>
           <div class="hub-grid">
             ${liveThemes.map(tid => hubCardHtml('theme:' + tid, THEME_META[tid].title, THEME_META[tid].desc, byT[tid].length, pickSprites(byT[tid], 4))).join('')}
           </div>` : ''}
 
         ${krThemes.length ? `
-          <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-gold)"></span>Upcoming Korean Teasers</h2><span class="sec-count">${krThemes.length} teased sets</span></div>
+          <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-gold)"></span>Future Stuff (Datamined)</h2><span class="sec-count">${krThemes.length} upcoming sets</span></div>
           <div class="hub-grid">
             ${krThemes.map(tid => hubCardHtml('theme:' + tid, THEME_META[tid].title, THEME_META[tid].desc, byT[tid].length, pickSprites(byT[tid], 4))).join('')}
           </div>` : ''}
@@ -620,7 +626,7 @@
       app.innerHTML = backBar('All New Sprites', `${DATA.gallery.length} icons`) + cats.map(cat => {
         const list = byCat.get(cat);
         return `
-          <details open class="cat-group">
+          <details class="cat-group">
             <summary class="cat-summary">
               <span class="cat-summary-left">${esc(GAL_LABELS[cat] || cat)} <span class="sec-count">${list.length}</span></span>
               ${chevSvg()}
@@ -665,12 +671,12 @@
         let body = '';
         if (en.length && kr.length) {
           body = `
-            <details open class="cat-group">
-              <summary class="cat-summary"><span class="cat-summary-left">${esc(cfg.title)} <span class="sec-count">${en.length}</span></span>${chevSvg()}</summary>
+            <details class="cat-group">
+              <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-mint)"></span>Current Patch <span class="sec-count">${en.length}</span></span>${chevSvg()}</summary>
               ${renderArtAndRows(en)}
             </details>
-            <details open class="cat-group">
-              <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-gold)"></span>Korean Teasers <span class="sec-count">${kr.length}</span></span>${chevSvg()}</summary>
+            <details class="cat-group">
+              <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-gold)"></span>Future Stuff (Datamined) <span class="sec-count">${kr.length}</span></span>${chevSvg()}</summary>
               ${renderArtAndRows(kr)}
             </details>`;
         } else {
@@ -681,10 +687,16 @@
         app.innerHTML = backBar(cfg.title, `${matching.length}`) + cfg.cats.map(cat => {
           const arr = matching.filter(x => x.cat === cat);
           if (!arr.length) return '';
+          const en = arr.filter(x => x.status !== 'kr');
+          const kr = arr.filter(x => x.status === 'kr');
+          const inner = (en.length && kr.length)
+            ? `<div class="sec-head" style="margin-top:4px"><span class="sec-count">Current Patch (${en.length})</span></div>${renderArtAndRows(en)}
+               <div class="sec-head"><span class="sec-count" style="color:var(--accent-gold)">Future Stuff · Datamined (${kr.length})</span></div>${renderArtAndRows(kr)}`
+            : renderArtAndRows(arr);
           return `
-            <details open class="cat-group">
+            <details class="cat-group">
               <summary class="cat-summary"><span class="cat-summary-left">${esc(cat)} <span class="sec-count">${arr.length}</span></span>${chevSvg()}</summary>
-              ${renderArtAndRows(arr)}
+              ${inner}
             </details>`;
         }).join('');
       }
@@ -702,7 +714,7 @@
       }
 
       app.innerHTML = backBar(m.title, `${list.length} items`) + [...byCat.entries()].map(([cat, arr]) => `
-        <details open class="cat-group">
+        <details class="cat-group">
           <summary class="cat-summary"><span class="cat-summary-left">${esc(cat)} <span class="sec-count">${arr.length}</span></span>${chevSvg()}</summary>
           ${renderArtAndRows(arr)}
         </details>`).join('');
@@ -713,7 +725,7 @@
       const seasonName = DATA.albums[0] ? DATA.albums[0][1] : 'Card Season';
 
       app.innerHTML = backBar(seasonName, `${DATA.cardTitles.length} cards`) + `
-        <details open class="cat-group">
+        <details class="cat-group">
           <summary class="cat-summary"><span class="cat-summary-left">Wild Cards <span class="sec-count">2</span></span>${chevSvg()}</summary>
           <div class="art-grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">
             <button type="button" class="art-tile" data-open="25070400">
@@ -730,7 +742,7 @@
         ${albums.map((a, i) => {
           const cards = DATA.cardTitles.slice(i * 8, (i + 1) * 8);
           return `
-            <details class="cat-group" ${i < 2 ? 'open' : ''}>
+            <details class="cat-group">
               <summary class="cat-summary"><span class="cat-summary-left">Album #${i + 1} · ${esc(a[1])} <span class="sec-count">${cards.length}</span></span>${chevSvg()}</summary>
               <div class="clean-list">
                 ${cards.map((t, j) => `<div class="clean-row is-static"><span class="row-name">${esc(t)}</span><span class="row-meta">#${j + 1}</span></div>`).join('')}
@@ -751,7 +763,7 @@
 
       app.innerHTML = backBar('Challenges, QoL & BGM', `+${DATA.bgm.added.length} BGM`) + `
         ${(qol.excavation || []).length ? `
-          <details open class="cat-group">
+          <details class="cat-group">
             <summary class="cat-summary"><span class="cat-summary-left">Excavation Challenge <span class="sec-count">${qol.excavation.length}</span></span>${chevSvg()}</summary>
             <div class="clean-list">
               ${qol.excavation.map(x => `<div class="clean-row is-static">
@@ -767,7 +779,7 @@
             </div>
           </details>` : ''}
 
-        <details open class="cat-group">
+        <details class="cat-group">
           <summary class="cat-summary"><span class="cat-summary-left">New BGM Tracks <span class="sec-count">+${DATA.bgm.added.length}</span></span>${chevSvg()}</summary>
           <div class="clean-list">
             ${DATA.bgm.added.map(b => `<button type="button" class="clean-row" data-cp="${esc(b)}"><span class="row-mono">${esc(b)}</span><span class="row-meta" style="color:var(--accent-mint)">Added</span></button>`).join('')}
@@ -797,7 +809,7 @@
 
       app.innerHTML = backBar('Removed from Game', `${remC.total} removed`) + `
         ${bgm.length ? `
-          <details open class="cat-group">
+          <details class="cat-group">
             <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Removed BGM Tracks <span class="sec-count">${bgm.length}</span></span>${chevSvg()}</summary>
             <div class="clean-list">
               ${bgm.map(t => `<button type="button" class="clean-row" data-cp="${esc(t)}"><span class="row-mono">${esc(t)}</span><span class="row-meta">Audio</span></button>`).join('')}
@@ -805,7 +817,7 @@
           </details>` : ''}
 
         ${bundles.length ? `
-          <details open class="cat-group">
+          <details class="cat-group">
             <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Removed Asset Bundles <span class="sec-count">${bundles.length}</span></span>${chevSvg()}</summary>
             <div class="clean-list">
               ${bundles.map(b => `<button type="button" class="clean-row" data-cp="${esc(b[0])}"><span class="row-mono">${esc(b[0])}</span><span class="row-meta">${esc(b[1])} MB</span></button>`).join('')}
@@ -813,7 +825,7 @@
           </details>` : ''}
 
         ${spEntries.map(([cat, arr]) => `
-          <details open class="cat-group">
+          <details class="cat-group">
             <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Removed Sprites · ${esc(GAL_LABELS[cat] || cat)} <span class="sec-count">${arr.length}</span></span>${chevSvg()}</summary>
             <div class="clean-list">
               ${arr.map(sp => `<button type="button" class="clean-row" data-cp="${esc(sp)}"><span class="row-mono">${esc(sp)}</span><span class="row-meta">Sprite</span></button>`).join('')}
