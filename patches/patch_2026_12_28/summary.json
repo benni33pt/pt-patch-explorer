@@ -2,7 +2,7 @@
   "patchId": "patch_2026_12_28",
   "from": "baseline_2026_12_21",
   "to": "patch_2026_12_28",
-  "generatedAt": "2026-12-28T22:36:54.766Z",
+  "generatedAt": "2026-12-28T23:00:09.526Z",
   "counts": {
     "uniqueItems": 626,
     "crownedFolded": 57,
@@ -87,22 +87,22 @@
     "kr_chocolate": {
       "count": 85,
       "samples": [
-        "봉봉 베어 소파",
-        "봉봉 쇼콜라 매대",
-        "쇼콜라 캐슬 기둥",
-        "쇼콜라 캐슬 파티션",
-        "쇼콜라 캐슬 성문"
+        "Bonbon Bear Sofa",
+        "Bonbon Chocolat Counter",
+        "Chocolat Castle Pillar",
+        "Chocolat Castle Partition",
+        "Chocolat Castle Gate"
       ],
       "kr": true
     },
     "kr_penthouse": {
       "count": 32,
       "samples": [
-        "럭셔리 대형 식탁",
-        "월넛 사이드 테이블",
-        "레이디 티 테이블",
-        "럭셔리 유리 문",
-        "럭셔리 원목 문"
+        "Luxury Large Dining Table",
+        "Walnut Side Table",
+        "Lady Tea Table",
+        "Luxury Glass Door",
+        "Luxury Solid Wood Door"
       ],
       "kr": true
     },
@@ -120,11 +120,11 @@
     "kr_seollal": {
       "count": 44,
       "samples": [
-        "아기 양 펫 알",
-        "아기 양 펫 1",
-        "아기 양 펫 2",
-        "아기 양 펫 3",
-        "아기 양 펫 4"
+        "Baby Sheep Pet Egg",
+        "Baby Sheep Pet 1",
+        "Baby Sheep Pet 2",
+        "Baby Sheep Pet 3",
+        "Baby Sheep Pet 4"
       ],
       "kr": true
     },
@@ -153,7 +153,7 @@
         "Wild Card (Permanent)",
         "Wild Card (Season)",
         "Contains 1 Wild Card.",
-        "\"해피\" 슈퍼스타",
+        "\"Happy\" Superstar",
         "Exchange them for cards of your choice in the Card Collection Event!"
       ],
       "kr": false
@@ -172,11 +172,11 @@
     "kr_other": {
       "count": 57,
       "samples": [
-        "무지개 당근 씨앗",
-        "무지개 당근",
-        "술술 풀리는 슈퍼스타",
-        "아티스트 댄스 1종",
-        "고스트 드릴 트윈테일"
+        "Rainbow Carrot Seed",
+        "Rainbow Carrot",
+        "Smooth-Sailing Superstar",
+        "Artist Dance (1 Type)",
+        "Artist Dance Placeholder Description"
       ],
       "kr": true
     },
@@ -204,12 +204,12 @@
     [
       "3700005",
       "Novice Excavator",
-      "Use a shovel to dig up buried items. (KO: 발굴 초보)"
+      "Use a shovel to dig up buried items."
     ],
     [
       "3700006",
       "Expert Excavator",
-      "Tier 2 in the 3700xxx Excavation Challenge series (KO: 발굴 전문가)"
+      "Tier 2 in the 3700xxx Excavation Challenge series"
     ],
     [
       "icon",

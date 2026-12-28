@@ -332,7 +332,7 @@
       blue_moon:      { title: 'Blue Moon Oath Season', desc: 'Season Pass + VIP, Moon Fragment Pavilion, Bow of Oaths & Moonlight Huntress.', group: 'live' },
       popping_planet: { title: 'Popping Planet Season', desc: 'Season Pass + VIP, Popping Planet Helmet mount, Space Aquarium & Portal.', group: 'live' },
       face_dump:      { title: 'Face Dump #1 & #2 Draws', desc: 'Dedicated face draws with expressive faces, blushes & hairstyles.', group: 'live' },
-      kr_chocolate:   { title: 'Chocolate Kingdom / Valentine\'s', desc: '초콜릿 킹덤, 봉봉 베어 랜드, 쇼콜라 캐슬, 12 chocolate critters & farm crops.', group: 'kr' },
+      kr_chocolate:   { title: 'Chocolate Kingdom / Valentine\'s', desc: 'Chocolate Kingdom, Bonbon Bear Land, Chocolat Castle, 12 living chocolate critters & farm crops.', group: 'kr' },
       kr_seollal:     { title: 'Seollal / Lunar New Year [2.36]', desc: '5 Snow Magpie birds, 8 Baby Sheep pets & colored wool, Hanbok & holiday dishes.', group: 'kr' },
       kr_penthouse:   { title: 'Grand Penthouse & Luxury Decor', desc: 'Luxury walnut/gold/glass furniture, Grand Penthouse Heli & Lady Teatime.', group: 'kr' },
       kr_other:       { title: 'Other Future Items', desc: 'Early unlocalized hairstyles, faces, rainbow carrot & superstar badges.', group: 'kr' }
@@ -376,14 +376,19 @@
         artWrap.classList.add('hidden');
       }
       document.getElementById('mTitle').textContent = item.name;
-      const stTxt = item.status === 'new' ? 'Current Patch' : item.status === 'live_en' ? 'Current Patch' : item.status === 'kr' ? 'Future (Datamined)' : item.status === 'removed' ? 'Removed' : 'Sprite';
+      const origKo = (DATA.ko && item.key && DATA.ko[item.key]) ? DATA.ko[item.key] : null;
+      const stTxt = item.status === 'new' ? 'Current Patch' : item.status === 'live_en' ? 'Current Patch' : item.status === 'kr' ? (origKo ? 'Future · Translated from Korean' : 'Future (Datamined)') : item.status === 'removed' ? (origKo ? 'Removed · Translated from Korean' : 'Removed') : 'Sprite';
       document.getElementById('mSub').textContent = [item.cat, item.slot, stTxt, item.crowned ? 'Crowned variant included' : ''].filter(Boolean).join(' · ');
 
       const loreEl = document.getElementById('mLore');
       if (item.lore) { loreEl.textContent = item.lore; loreEl.classList.remove('hidden'); }
       else { loreEl.classList.add('hidden'); }
 
-      document.getElementById('mCode').textContent = [item.key ? `Key ${item.key}` : '', item.sprite || ''].filter(Boolean).join(' · ');
+      const codeParts = [];
+      if (origKo) codeParts.push(`Original Korean: ${origKo}`);
+      if (item.key) codeParts.push(`Key ${item.key}`);
+      if (item.sprite) codeParts.push(item.sprite);
+      document.getElementById('mCode').textContent = codeParts.join(' · ');
       document.getElementById('modalBg').classList.remove('hidden');
     }
     function closeModal() { document.getElementById('modalBg').classList.add('hidden'); }
@@ -606,6 +611,7 @@
 
         ${krThemes.length ? `
           <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-gold)"></span>Future Stuff (Datamined)</h2><span class="sec-count">${krThemes.length} upcoming sets</span></div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin:-4px 0 12px">Translated from Korean game files — official English names may differ when released.</div>
           <div class="hub-grid">
             ${krThemes.map(tid => hubCardHtml('theme:' + tid, THEME_META[tid].title, THEME_META[tid].desc, byT[tid].length, pickSprites(byT[tid], 4))).join('')}
           </div>` : ''}
@@ -677,6 +683,7 @@
             </details>
             <details class="cat-group">
               <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-gold)"></span>Future Stuff (Datamined) <span class="sec-count">${kr.length}</span></span>${chevSvg()}</summary>
+              <div style="font-size:12px;color:var(--text-muted);margin:0 4px 10px">Translated from Korean game files — official English names may differ.</div>
               ${renderArtAndRows(kr)}
             </details>`;
         } else {
@@ -713,7 +720,10 @@
         byCat.get(it.cat).push(it);
       }
 
-      app.innerHTML = backBar(m.title, `${list.length} items`) + [...byCat.entries()].map(([cat, arr]) => `
+      const isFutureTheme = m.group === 'kr';
+      app.innerHTML = backBar(m.title, `${list.length} items`) +
+        (isFutureTheme ? '<div style="font-size:12.5px;color:var(--text-muted);margin:-4px 4px 14px">Translated from Korean game files — official English names may differ when released.</div>' : '') +
+        [...byCat.entries()].map(([cat, arr]) => `
         <details class="cat-group">
           <summary class="cat-summary"><span class="cat-summary-left">${esc(cat)} <span class="sec-count">${arr.length}</span></span>${chevSvg()}</summary>
           ${renderArtAndRows(arr)}
@@ -831,6 +841,7 @@
         ${strEntries.map(([cat, arr]) => `
           <details class="cat-group">
             <summary class="cat-summary"><span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Removed Strings · ${esc(cat)} <span class="sec-count">${arr.length}</span></span>${chevSvg()}</summary>
+            ${arr.some(r => DATA.ko && DATA.ko[r[0]]) ? '<div style="font-size:12px;color:var(--text-muted);margin:0 4px 10px">Translated from Korean game files. Tap any row to view original Korean.</div>' : ''}
             <div class="clean-list">
               ${arr.map((r, i) => `<button type="button" class="clean-row" data-rcat="${esc(cat)}" data-ridx="${i}"><span class="row-name">${esc(r[1])}</span><span class="row-meta">${esc(r[0])}</span></button>`).join('')}
             </div>
