@@ -1,206 +1,453 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Play Together Patch Explorer</title>
-  <meta property="og:title" content="Play Together Patch Explorer" />
-  <meta property="og:description" content="Interactive visual digest of new Play Together items, sprites, cards, QoL updates, BGM, and teasers." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PlayTogether Patch Explorer</title>
+  <meta property="og:title" content="PlayTogether Patch Explorer" />
+  <meta property="og:description" content="Dead-simple, art-first visual digest of new Play Together items, sprites, cards, challenges, and BGM." />
   <meta property="og:image" content="patches/patch_2026_12_28/collages/highlights.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c1222; --card: #131c33; --card2: #192441; --border: rgba(148,163,184,.18);
-      --fg: #f1f5f9; --muted: #94a3b8; --primary: #38bdf8; --primary-fg: #082f49;
-      --success: #34d399; --warning: #fbbf24; --danger: #f87171; --pill: #1e293b;
+      --bg-canvas: #0A0812;
+      --bg-surface: #131021;
+      --bg-card: rgba(24, 20, 39, 0.80);
+      --bg-card-hover: rgba(34, 28, 54, 0.92);
+      --bg-glass: rgba(22, 18, 36, 0.72);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-specular: rgba(255, 255, 255, 0.18);
+      --text-primary: #F8F7FC;
+      --text-secondary: #C8C2DC;
+      --text-muted: #9E96B8;
+      --accent-gold: #F5C451;
+      --accent-gold-soft: rgba(245, 196, 81, 0.15);
+      --accent-mint: #3EC99B;
+      --accent-mint-soft: rgba(62, 201, 155, 0.15);
+      --accent-rose: #E65064;
+      --accent-rose-soft: rgba(230, 80, 100, 0.15);
+      --accent-sky: #38BDF8;
+      --pill-bg: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.08) 100%);
+      --pill-border: rgba(255,255,255,0.26);
+      --pill-fg: #FFFFFF;
+      --spot: radial-gradient(circle at 50% 48%, rgba(245, 196, 81, 0.14) 0%, rgba(124, 58, 237, 0.07) 48%, transparent 74%);
+      --glow-a: rgba(230, 80, 100, 0.15);
+      --glow-b: rgba(245, 196, 81, 0.11);
+      --glow-c: rgba(124, 58, 237, 0.13);
+      --font-display: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
-    [data-theme="light"] {
-      --bg: #f1f5f9; --card: #ffffff; --card2: #f8fafc; --border: rgba(15,23,42,.12);
-      --fg: #0f172a; --muted: #475569; --primary: #0284c7; --primary-fg: #ffffff;
-      --success: #059669; --warning: #d97706; --danger: #dc2626; --pill: #e2e8f0;
+    html[data-theme="kaia"] {
+      color-scheme: light;
+      --bg-canvas: #E5F4FF;
+      --bg-surface: #FFFFFF;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-hover: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border-hairline: rgba(24, 146, 226, 0.16);
+      --border-specular: rgba(24, 146, 226, 0.30);
+      --text-primary: #15314D;
+      --text-secondary: #3E5D7A;
+      --text-muted: #6282A1;
+      --accent-gold: #D48400;
+      --accent-gold-soft: rgba(255, 184, 0, 0.18);
+      --accent-mint: #0FA674;
+      --accent-mint-soft: rgba(22, 196, 136, 0.16);
+      --accent-rose: #E5436A;
+      --accent-rose-soft: rgba(235, 76, 114, 0.14);
+      --accent-sky: #1496EB;
+      --pill-bg: linear-gradient(180deg, #32B8FF 0%, #1496EB 100%);
+      --pill-border: rgba(14, 132, 214, 0.50);
+      --pill-fg: #FFFFFF;
+      --spot: radial-gradient(circle at 50% 48%, rgba(34, 178, 255, 0.15) 0%, rgba(255, 202, 48, 0.08) 50%, transparent 74%);
+      --glow-a: rgba(34, 178, 255, 0.22);
+      --glow-b: rgba(255, 202, 48, 0.18);
+      --glow-c: rgba(36, 212, 155, 0.14);
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.45; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 14px 48px; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .between { justify-content: space-between; }
-    header { padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    h1 { margin: 4px 0; font-size: clamp(20px, 3vw, 28px); }
-    .muted { color: var(--muted); font-size: 13px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
-    select, input[type="search"] {
-      background: var(--card); color: var(--fg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; font-size: 13px; outline: none;
+    html {
+      color-scheme: dark;
+      background-color: var(--bg-canvas);
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.16) transparent;
+      -webkit-tap-highlight-color: transparent;
     }
-    select:focus, input:focus { border-color: var(--primary); }
-    .btn {
-      background: var(--card); color: var(--fg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 12px; font-size: 13px; cursor: pointer;
+    html[data-theme="kaia"] { scrollbar-color: rgba(22,130,210,0.26) transparent; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+    html[data-theme="kaia"] ::-webkit-scrollbar-thumb { background: rgba(22,130,210,0.26); border: 3px solid transparent; background-clip: content-box; }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      padding-bottom: 92px;
     }
-    .btn:hover { border-color: var(--primary); }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; text-align: left; cursor: pointer; color: var(--fg); }
-    .kpi:hover { border-color: var(--primary); }
-    .kpi-v { font-size: 22px; font-weight: 700; margin: 2px 0; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .tab {
-      flex: 0 0 auto; background: transparent; color: var(--muted); border: 1px solid transparent;
-      border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(640px 420px at 14% 6%, var(--glow-a), transparent 72%),
+        radial-gradient(560px 380px at 88% 10%, var(--glow-b), transparent 72%),
+        radial-gradient(620px 460px at 50% 96%, var(--glow-c), transparent 74%);
     }
-    .tab[data-active="true"] { background: var(--primary); color: var(--primary-fg); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
-    .grid-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
-      font-size: 12px; background: var(--card2); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    .shell { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 14px 14px 24px; }
+
+    /* Top Bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 3vw, 22px); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .patch-select {
+      appearance: none; -webkit-appearance: none;
+      background: var(--bg-glass); color: var(--text-primary);
+      border: 1px solid var(--border-hairline); border-radius: 999px;
+      padding: 7px 28px 7px 13px; font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; outline: none; max-width: 190px; text-overflow: ellipsis;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239E96B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
     }
-    .pill[data-active="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: var(--pill); color: var(--fg); }
-    .dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
-    .pedestal {
-      width: 56px; height: 56px; flex: 0 0 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 5px;
-      background: radial-gradient(circle at 50% 45%, rgba(56,189,248,.16), transparent 72%), var(--card2);
-      border: none; cursor: pointer;
+    .patch-select:focus { border-color: var(--border-specular); }
+
+    /* Sliding Midnight/Kaia Theme Switch */
+    .theme-switch {
+      position: relative; width: 58px; height: 32px; padding: 0 3px; border-radius: 999px;
+      background: var(--bg-glass); border: 1px solid var(--border-hairline);
+      display: inline-flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-    .pedestal img { width: 100%; height: 100%; object-fit: contain; }
-    .item-name { font-weight: 600; font-size: 14px; color: var(--fg); background: none; border: none; padding: 0; text-align: left; cursor: pointer; }
-    .item-name:hover { color: var(--primary); }
+    .theme-thumb {
+      position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent-gold-soft); transition: transform 240ms cubic-bezier(0.22,1,0.36,1);
+    }
+    html[data-theme="kaia"] .theme-thumb { transform: translateX(26px); background: var(--accent-sky); }
+    .theme-ico { position: relative; z-index: 1; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); }
+    html:not([data-theme="kaia"]) .theme-ico.moon { color: var(--accent-gold); }
+    html[data-theme="kaia"] .theme-ico.sun { color: #FFFFFF; }
+
+    /* Centered Liquid-Glass 4-Tab Nav */
+    .nav-wrap { display: flex; justify-content: center; margin-bottom: 18px; position: sticky; top: 10px; z-index: 20; }
+    .nav-rail {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px;
+      border-radius: 999px; background: var(--bg-glass);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px -12px rgba(0,0,0,0.45);
+      max-width: 100%;
+    }
+    .nav-tab {
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: color 160ms ease, background 180ms ease;
+    }
+    .nav-tab:hover { color: var(--text-primary); }
+    .nav-tab[data-active="true"] {
+      background: var(--pill-bg); border-color: var(--pill-border); color: var(--pill-fg);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 16px -6px rgba(0,0,0,0.4);
+    }
+    @media (max-width: 480px) {
+      .nav-rail { width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; padding: 8px 6px; font-size: 12.5px; text-align: center; }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+      border-radius: 24px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(20px, 3.2vw, 26px); font-weight: 700; margin: 0; }
+    .hero-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .readiness-bar { height: 7px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.06); margin: 14px 0 10px; }
+    html[data-theme="kaia"] .readiness-bar { background: rgba(21,49,77,0.08); }
+    .readiness-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--text-secondary); }
+    .legend-btn { background: none; border: none; padding: 0; color: inherit; font: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .legend-btn:hover { color: var(--text-primary); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Collages */
+    .collage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+    @media (max-width: 760px) { .collage-grid { grid-template-columns: 1fr; } }
+    .collage-img { width: 100%; border-radius: 20px; border: 1px solid var(--border-hairline); display: block; cursor: pointer; transition: transform 160ms ease; }
+    .collage-img:hover { transform: translateY(-2px); }
+
+    /* Section Headings */
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 10px; }
+    .sec-title { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .sec-count { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    /* Theme Cards (Overview) */
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .theme-card {
+      background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 20px;
+      padding: 15px 16px; text-align: left; color: var(--text-primary); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+    .theme-card:hover { transform: translateY(-2px); background: var(--bg-card-hover); border-color: var(--border-specular); }
+    .theme-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .theme-card-name { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+    .theme-card-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+    .theme-previews { display: flex; align-items: center; gap: 8px; }
+    .theme-thumb-art { width: 44px; height: 44px; border-radius: 12px; background: var(--spot); display: flex; align-items: center; justify-content: center; padding: 3px; }
+    .theme-thumb-art img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Dead-Simple Filter Bar (Single Clean Row) */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .search-box {
+      flex: 1; min-width: 180px; background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid var(--border-hairline); border-radius: 999px;
+      padding: 9px 16px; font-family: var(--font-sans); font-size: 13.5px; outline: none;
+    }
+    .search-box::placeholder { color: var(--text-muted); }
+    .search-box:focus { border-color: var(--border-specular); }
+    .seg-rail {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .seg-btn[data-active="true"] { background: var(--pill-bg); color: var(--pill-fg); }
+
+    /* Collapsible Category Groups */
+    .cat-group { margin-bottom: 18px; }
+    .cat-summary {
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 4px; cursor: pointer; user-select: none; margin-bottom: 10px;
+    }
+    .cat-summary::-webkit-details-marker { display: none; }
+    .cat-summary-left { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+    .cat-chev { color: var(--text-muted); transition: transform 180ms ease; }
+    details[open] .cat-chev { transform: rotate(180deg); }
+
+    /* DEAD-SIMPLE, ART-FIRST ITEM TILES (Matching CalculatorTab!) */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .art-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    }
+    .art-tile {
+      position: relative;
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+      border-radius: 20px; padding: 14px 10px 13px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      text-align: center; color: var(--text-primary); cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+    .art-tile:hover { transform: translateY(-2px); background: var(--bg-card-hover); border-color: var(--border-specular); }
+    .art-tile.is-saved { border-color: var(--accent-gold); }
+    .art-stage {
+      width: 96px; height: 96px; display: flex; align-items: center; justify-content: center;
+      background: var(--spot); border-radius: 50%;
+    }
+    @media (min-width: 640px) { .art-stage { width: 104px; height: 104px; } }
+    .art-stage img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28)); }
+    .art-name {
+      font-size: 13px; font-weight: 600; line-height: 1.28; color: var(--text-primary);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      min-height: 33px;
+    }
+    .tile-pip {
+      position: absolute; top: 10px; right: 10px;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; color: var(--accent-gold);
+    }
+
+    /* Tight Single-Line Rows for Text-Only Items (Matching ChecklistTab!) */
+    .text-list { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+    .text-row {
+      width: 100%; min-height: 44px; padding: 8px 14px;
+      background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      color: var(--text-primary); text-align: left; cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .text-row:hover { background: var(--bg-card-hover); border-color: var(--border-specular); }
+    .text-row.is-saved { border-color: var(--accent-gold); }
+    .text-row-name { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-row-meta { font-size: 12px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+
+    /* Cards & More Panels */
+    .panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    .soft-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 20px; padding: 16px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; background: rgba(255,255,255,0.05); color: var(--text-secondary); }
+    html[data-theme="kaia"] .chip { background: rgba(21,49,77,0.06); }
+
+    /* Centered Detail Modal (WorkshopModals Style) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(6, 5, 12, 0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 400px; background: var(--bg-surface);
+      border: 1px solid var(--border-specular); border-radius: 26px; padding: 22px;
+      text-align: center; box-shadow: 0 24px 60px -12px rgba(0,0,0,0.65);
+    }
+    .modal-art {
+      width: 124px; height: 124px; margin: 4px auto 12px; border-radius: 50%;
+      background: var(--spot); display: flex; align-items: center; justify-content: center;
+    }
+    .modal-art img { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.3)); }
+    .modal-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+    .modal-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .modal-lore { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin: 0 0 16px; }
+    .modal-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-muted); margin-bottom: 16px; word-break: break-all; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-btn {
+      flex: 1; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border-hairline);
+      background: var(--bg-card); color: var(--text-primary); font-family: var(--font-sans);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .modal-btn.primary { background: var(--pill-bg); border-color: var(--pill-border); color: var(--pill-fg); }
+
+    /* Floating Saved Dock Pill */
+    .saved-dock {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30;
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px;
+      border-radius: 999px; background: var(--bg-glass); border: 1px solid var(--border-specular);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 36px -10px rgba(0,0,0,0.55); font-size: 13px; font-weight: 600;
+    }
+    .dock-btn {
+      border: none; border-radius: 999px; padding: 6px 13px; font-family: var(--font-sans);
+      font-size: 12px; font-weight: 700; cursor: pointer; background: var(--pill-bg); color: var(--pill-fg);
+    }
+    .dock-clear { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; font-weight: 600; }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 60;
+      padding: 9px 16px; border-radius: 999px; background: var(--bg-surface);
+      border: 1px solid var(--border-specular); color: var(--text-primary);
+      font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 30px -8px rgba(0,0,0,0.5);
+    }
     .hidden { display: none !important; }
-    .bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: var(--pill); margin: 10px 0; }
-    .collage-img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal { max-width: 440px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
-    .toast { position: fixed; bottom: 18px; right: 18px; background: var(--primary); color: var(--primary-fg); padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; z-index: 60; }
-    details summary { cursor: pointer; font-weight: 600; padding: 8px 2px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
-    .chip { display: inline-block; padding: 4px 9px; border-radius: 8px; font-size: 12px; background: var(--card2); border: 1px solid var(--border); margin: 2px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="row between">
-      <div>
-        <div class="row" style="gap:8px">
-          <span class="badge">Play Together Companion</span>
-          <span id="diffRange" class="mono muted">Loading...</span>
-        </div>
-        <h1>Patch Update Explorer</h1>
-        <div class="muted">Visual digest of live additions, newly localized English items, Korean teasers, cards, QoL, and audio.</div>
+  <div class="ambient"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">Patch Explorer</span>
       </div>
-      <div class="row">
-        <select id="patchSelect" aria-label="Select Patch"></select>
-        <button id="themeBtn" type="button" class="btn">Light / Dark</button>
-        <button id="copySavedBtn" type="button" class="btn hidden">★ 0 Saved · Copy MD</button>
+      <div class="topbar-right">
+        <select id="patchSelect" class="patch-select" aria-label="Switch patch"></select>
+        <button id="themeBtn" type="button" class="theme-switch" aria-label="Toggle Midnight / Kaia Island theme">
+          <span class="theme-thumb"></span>
+          <span class="theme-ico moon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-ico sun">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </span>
+        </button>
       </div>
     </header>
 
-    <section id="kpiStrip" class="kpis"></section>
+    <div class="nav-wrap">
+      <nav class="nav-rail" role="tablist">
+        <button type="button" class="nav-tab" data-tab="highlights" data-active="true">Highlights</button>
+        <button type="button" class="nav-tab" data-tab="items">Items</button>
+        <button type="button" class="nav-tab" data-tab="cards">Cards</button>
+        <button type="button" class="nav-tab" data-tab="more">More</button>
+      </nav>
+    </div>
 
-    <nav class="tabs" role="tablist">
-      <button type="button" class="tab" data-tab="overview" data-active="true">Overview</button>
-      <button type="button" class="tab" data-tab="items">All Items <span id="tabItemsCount" class="mono"></span></button>
-      <button type="button" class="tab" data-tab="gallery">Sprite Gallery <span id="tabGalCount" class="mono"></span></button>
-      <button type="button" class="tab" data-tab="cards">Cards &amp; Wild Cards</button>
-      <button type="button" class="tab" data-tab="systems">Excavation &amp; QoL</button>
-      <button type="button" class="tab" data-tab="audio">Audio &amp; Technical</button>
-    </nav>
+    <!-- TAB 1: HIGHLIGHTS -->
+    <main id="panel-highlights"></main>
 
-    <main id="panel-overview" style="display:grid;gap:18px"></main>
-
-    <main id="panel-items" class="hidden" style="display:grid;gap:14px">
-      <div class="card" style="display:grid;gap:10px">
-        <div class="row">
-          <input id="searchInput" type="search" placeholder="Search item name, lore, key, sprite, or Korean text..." style="flex:1;min-width:220px" />
-          <select id="themeSelect"></select>
-          <select id="groupSelect">
-            <option value="category">Group: Category</option>
-            <option value="theme">Group: Theme</option>
-            <option value="flat">Flat List</option>
-          </select>
+    <!-- TAB 2: ITEMS (DEAD-SIMPLE ART-FIRST) -->
+    <main id="panel-items" class="hidden">
+      <div class="filter-bar">
+        <input id="searchInput" class="search-box" type="search" placeholder="Search items, lore, or Korean..." />
+        <select id="themeSelect" class="patch-select" style="max-width:230px" aria-label="Filter by theme"></select>
+        <div class="seg-rail" id="langRail">
+          <button type="button" class="seg-btn" data-lang="all" data-active="true">All</button>
+          <button type="button" class="seg-btn" data-lang="en">English</button>
+          <button type="button" class="seg-btn" data-lang="kr">KR</button>
         </div>
-        <div id="statusPills" class="row" style="gap:6px">
-          <button type="button" class="pill" data-status="all" data-active="true">All</button>
-          <button type="button" class="pill" data-status="en_all">English Only</button>
-          <button type="button" class="pill" data-status="new">Brand New EN</button>
-          <button type="button" class="pill" data-status="live_en">Newly Localized</button>
-          <button type="button" class="pill" data-status="kr">KR Teasers</button>
-          <button type="button" class="pill" data-status="with_icon">With Icons Only</button>
-          <button type="button" class="pill" data-status="saved">★ Saved</button>
-        </div>
-        <div id="categoryPills" class="row" style="gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px"></div>
       </div>
-      <div id="itemsSummary" class="muted"></div>
-      <div id="itemsContainer" style="display:grid;gap:14px"></div>
+      <div id="itemsContainer"></div>
     </main>
 
-    <main id="panel-gallery" class="hidden" style="display:grid;gap:14px">
-      <div class="card" style="display:grid;gap:10px">
-        <div class="row">
-          <input id="galSearch" type="search" placeholder="Search sprite codename or linked item..." style="flex:1;min-width:220px" />
-          <div id="galLinkPills" class="row" style="gap:6px">
-            <button type="button" class="pill" data-glink="all" data-active="true">All</button>
-            <button type="button" class="pill" data-glink="linked">Linked</button>
-            <button type="button" class="pill" data-glink="unlinked">Unlinked</button>
-          </div>
-        </div>
-        <div id="galCatPills" class="row" style="gap:6px;overflow-x:auto;flex-wrap:nowrap"></div>
-      </div>
-      <div id="galSummary" class="muted"></div>
-      <div id="galGrid" class="grid-gal"></div>
-    </main>
+    <!-- TAB 3: CARDS -->
+    <main id="panel-cards" class="hidden"></main>
 
-    <main id="panel-cards" class="hidden" style="display:grid;gap:14px"></main>
-    <main id="panel-systems" class="hidden" style="display:grid;gap:14px"></main>
-    <main id="panel-audio" class="hidden" style="display:grid;gap:14px"></main>
+    <!-- TAB 4: MORE (EXCAVATION, QOL, BGM, SPRITE GALLERY) -->
+    <main id="panel-more" class="hidden"></main>
   </div>
 
-  <div id="lightbox" class="modal-bg hidden">
-    <div class="modal">
-      <div class="row between" style="margin-bottom:10px">
-        <div>
-          <div id="lbMeta" class="mono muted"></div>
-          <div id="lbTitle" style="font-size:17px;font-weight:700"></div>
-        </div>
-        <button id="lbClose" type="button" class="btn">✕</button>
-      </div>
-      <div style="display:flex;justify-content:center;padding:18px;border-radius:14px;background:var(--card2);margin-bottom:10px">
-        <img id="lbImg" alt="" style="width:112px;height:112px;object-fit:contain" />
-      </div>
-      <p id="lbLore" class="muted" style="margin:0 0 10px"></p>
-      <div class="row between" style="padding-top:10px;border-top:1px solid var(--border)">
-        <code id="lbCode" class="mono muted"></code>
-        <button id="lbCopy" type="button" class="btn" style="background:var(--primary);color:var(--primary-fg);border:none">Copy</button>
+  <!-- Floating Saved Pill -->
+  <div id="savedDock" class="saved-dock hidden">
+    <span id="savedLabel">0 Saved</span>
+    <button id="copySavedBtn" type="button" class="dock-btn">Copy Markdown</button>
+    <button id="clearSavedBtn" type="button" class="dock-clear">Clear</button>
+  </div>
+
+  <!-- Centered Detail Modal -->
+  <div id="modalBg" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="mArt" class="modal-art hidden"><img id="mImg" alt="" /></div>
+      <h2 id="mTitle" class="modal-title"></h2>
+      <div id="mSub" class="modal-sub"></div>
+      <p id="mLore" class="modal-lore hidden"></p>
+      <div id="mCode" class="modal-code"></div>
+      <div class="modal-actions">
+        <button id="mSaveBtn" type="button" class="modal-btn">☆ Save</button>
+        <button id="mCopyBtn" type="button" class="modal-btn primary">Copy</button>
+        <button id="mCloseBtn" type="button" class="modal-btn" style="flex:0 0 auto;padding:11px 16px">Close</button>
       </div>
     </div>
   </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
     const THEME_META = {
-      hotspring:      { title: 'Toasty Hot Spring & Malatang Fish', desc: 'Hot Spring furniture, 30+ bath/malatang fish (+crowned), Hot Spring pets, Monkey Rod & baits.', group: 'live', color: '#38bdf8' },
-      fortune:        { title: 'Lucky Clover & Fortune Cookie', desc: 'Lucky Clover furniture, Cloverlings (+crowned), Fortune Cookies & 15 Slips, Plinko minigame.', group: 'live', color: '#34d399' },
-      winter_cotton:  { title: 'Cozy Winter Cotton Workshop', desc: 'Fluffy NPC, Cotton Seed/Crop, 5 Cotton Fluffs, 6 Fluffy Teddy pets, Snowman Hide-and-Seek.', group: 'live', color: '#a78bfa' },
-      newyear2027:    { title: '2027 New Year Countdown', desc: 'Haru Countdown, 2027 Fireworks & Glasses, Bouncy the Snowman, 3 New Year BGM tracks.', group: 'live', color: '#f472b6' },
-      cards:          { title: '2026–2027 Card Season & Wild Cards', desc: '16 albums, 128 cards, plus Permanent & Season Wild Cards.', group: 'live', color: '#60a5fa', jumpTab: 'cards' },
-      excavation_qol: { title: 'Excavation Challenge & Systems', desc: 'Novice & Expert Excavator (3700005/006), icon_achieve_excavation.png, Bag/Pet/Gear QoL.', group: 'live', color: '#34d399', jumpTab: 'systems' },
-      mecha_dragon:   { title: 'Mecha Dragon: Origin Draw', desc: 'Origin Mecha Dragon mount, Bug Net, Dragon Commander furniture & armor.', group: 'live', color: '#38bdf8' },
-      black_sea:      { title: 'Bride of the Black Sea Draw', desc: 'Blue Ghost Ship, Darkness Sword Rod, Ghost Bride outfit & Wraith Treasure Chest.', group: 'live', color: '#818cf8' },
-      blue_moon:      { title: 'Blue Moon Oath Season', desc: 'Season Pass + VIP, Moon Fragment Pavilion, Bow of Oaths & Moonlight Huntress.', group: 'live', color: '#60a5fa' },
-      popping_planet: { title: 'Popping Planet Season', desc: 'Season Pass + VIP, Popping Planet Helmet mount, Space Aquarium & Portal.', group: 'live', color: '#c084fc' },
-      face_dump:      { title: 'Face Dump #1 & #2 Draws', desc: 'Dedicated face draws with expressive faces, blushes & hairstyles.', group: 'live', color: '#f472b6' },
-      general:        { title: 'General Fashion, Faces & Misc (EN)', desc: 'New hairstyles, faces, outfits, mini cars, Rainbow Bunny & terrariums.', group: 'live', color: '#94a3b8' },
-      kr_chocolate:   { title: 'Chocolate Kingdom / Valentine\'s (KR)', desc: '초콜릿 킹덤, 봉봉 베어 랜드, 쇼콜라 캐슬, 12 chocolate critters & farm crops.', group: 'kr', color: '#fbbf24' },
-      kr_seollal:     { title: 'Seollal / Lunar New Year [2.36] (KR)', desc: '5 Snow Magpie birds, 8 Baby Sheep pets & colored wool, Hanbok & holiday dishes.', group: 'kr', color: '#fb923c' },
-      kr_penthouse:   { title: 'Grand Penthouse & Luxury Decor (KR)', desc: 'Luxury walnut/gold/glass furniture, Grand Penthouse Heli & Lady Teatime.', group: 'kr', color: '#f59e0b' },
-      kr_other:       { title: 'Other Unlocalized Teasers (KR)', desc: 'Early Korean hairstyles, faces, rainbow carrot & superstar badges.', group: 'kr', color: '#94a3b8' }
+      hotspring:      { title: 'Toasty Hot Spring & Malatang Fish', desc: 'Hot Spring furniture, 30 bath & malatang fish, Hot Spring pets, Monkey Rod & baits.', group: 'live', color: '#38BDF8' },
+      fortune:        { title: 'Lucky Clover & Fortune Cookie', desc: 'Lucky Clover furniture, 10 Cloverlings, Fortune Cookies & Plinko minigame.', group: 'live', color: '#3EC99B' },
+      winter_cotton:  { title: 'Cozy Winter Cotton Workshop', desc: 'Fluffy NPC, Cotton Seeds, 5 Cotton Fluffs, 6 Fluffy Teddy pets & Snowman Hide-and-Seek.', group: 'live', color: '#A78BFA' },
+      newyear2027:    { title: '2027 New Year Countdown', desc: 'Haru Countdown, 2027 Fireworks & Glasses, Bouncy the Snowman & 3 New Year BGM tracks.', group: 'live', color: '#F5C451' },
+      cards:          { title: '2026–2027 Card Season & Wild Cards', desc: '16 albums, 128 cards, plus Permanent & Season Wild Cards.', group: 'live', color: '#60A5FA', jumpTab: 'cards' },
+      excavation_qol: { title: 'Excavation Challenge & Systems', desc: 'Novice & Expert Excavator, icon_achieve_excavation.png & Bag/Pet/Gear QoL.', group: 'live', color: '#3EC99B', jumpTab: 'more' },
+      mecha_dragon:   { title: 'Mecha Dragon: Origin Draw', desc: 'Origin Mecha Dragon mount, Bug Net, Dragon Commander furniture & armor.', group: 'live', color: '#38BDF8' },
+      black_sea:      { title: 'Bride of the Black Sea Draw', desc: 'Blue Ghost Ship, Darkness Sword Rod, Ghost Bride outfit & Wraith Treasure Chest.', group: 'live', color: '#818CF8' },
+      blue_moon:      { title: 'Blue Moon Oath Season', desc: 'Season Pass + VIP, Moon Fragment Pavilion, Bow of Oaths & Moonlight Huntress.', group: 'live', color: '#60A5FA' },
+      popping_planet: { title: 'Popping Planet Season', desc: 'Season Pass + VIP, Popping Planet Helmet mount, Space Aquarium & Portal.', group: 'live', color: '#C084FC' },
+      face_dump:      { title: 'Face Dump #1 & #2 Draws', desc: 'Dedicated face draws with expressive faces, blushes & hairstyles.', group: 'live', color: '#F472B6' },
+      general:        { title: 'General Fashion, Faces & Misc', desc: 'New hairstyles, faces, outfits, mini cars, Rainbow Bunny & terrariums.', group: 'live', color: '#9E96B8' },
+      kr_chocolate:   { title: 'Chocolate Kingdom / Valentine\'s', desc: '초콜릿 킹덤, 봉봉 베어 랜드, 쇼콜라 캐슬, 12 chocolate critters & farm crops.', group: 'kr', color: '#F5C451' },
+      kr_seollal:     { title: 'Seollal / Lunar New Year [2.36]', desc: '5 Snow Magpie birds, 8 Baby Sheep pets & colored wool, Hanbok & holiday dishes.', group: 'kr', color: '#F4B46C' },
+      kr_penthouse:   { title: 'Grand Penthouse & Luxury Decor', desc: 'Luxury walnut/gold/glass furniture, Grand Penthouse Heli & Lady Teatime.', group: 'kr', color: '#F5C451' },
+      kr_other:       { title: 'Other Korean Teasers', desc: 'Early Korean hairstyles, faces, rainbow carrot & superstar badges.', group: 'kr', color: '#9E96B8' }
     };
+
     const GAL_LABELS = { achievement:'Achievement', inhouseicon:'Furniture', itemicon:'Items & Costumes', fish:'Fish', insect:'Critters', bird:'Birds', myfarm:'My Farm', outhouseicon:'Houses', eventcurrency:'Event Currency', foodicon:'Food' };
 
     let PATCH_ID = '', DATA = null, ITEMS = [], SPRITE_TO_ITEM = new Map();
-    let activeTab = 'overview', fStatus = 'all', fTheme = 'all', fCat = 'all', gMode = 'category', q = '';
-    let gCat = 'all', gLink = 'all', gQ = '', lbCopyVal = '';
-    const saved = new Set();
+    let activeTab = 'highlights', fTheme = 'all', fLang = 'all', q = '', cardQ = '', galCat = 'all';
+    let modalItem = null;
+    const saved = new Set(JSON.parse(localStorage.getItem('pt_patch_saved') || '[]'));
 
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const iconUrl = sp => sp ? `patches/${PATCH_ID}/icons/${sp}.png` : '';
@@ -209,30 +456,52 @@
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 1800);
+      clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 1700);
     }
-    function copy(t) { navigator.clipboard?.writeText(t).catch(() => {}); toast('Copied: ' + t); }
-    function updateSavedBtn() {
-      const b = document.getElementById('copySavedBtn');
-      b.classList.toggle('hidden', saved.size === 0);
-      b.textContent = `★ ${saved.size} Saved · Copy MD`;
+    function copy(t) { navigator.clipboard?.writeText(t).catch(() => {}); toast('Copied'); }
+
+    function syncSavedDock() {
+      try { localStorage.setItem('pt_patch_saved', JSON.stringify([...saved])); } catch {}
+      const dock = document.getElementById('savedDock');
+      dock.classList.toggle('hidden', saved.size === 0);
+      document.getElementById('savedLabel').textContent = `★ ${saved.size} Saved`;
     }
+
     function switchTab(t) {
       activeTab = t;
-      document.querySelectorAll('.tab').forEach(b => b.dataset.active = String(b.dataset.tab === t));
-      ['overview','items','gallery','cards','systems','audio'].forEach(id => document.getElementById('panel-' + id).classList.toggle('hidden', id !== t));
+      document.querySelectorAll('.nav-tab').forEach(b => b.dataset.active = String(b.dataset.tab === t));
+      ['highlights','items','cards','more'].forEach(id => document.getElementById('panel-' + id).classList.toggle('hidden', id !== t));
       if (t === 'items') renderItems();
-      if (t === 'gallery') renderGallery();
+      if (t === 'cards') renderCards();
+      if (t === 'more') renderMore();
     }
-    function openLB(title, meta, lore, sp, copyVal) {
-      document.getElementById('lbTitle').textContent = title;
-      document.getElementById('lbMeta').textContent = meta;
-      document.getElementById('lbLore').textContent = lore || '';
-      document.getElementById('lbImg').src = iconUrl(sp);
-      document.getElementById('lbCode').textContent = sp;
-      lbCopyVal = copyVal;
-      document.getElementById('lightbox').classList.remove('hidden');
+
+    function openModal(item) {
+      modalItem = item;
+      const artWrap = document.getElementById('mArt');
+      if (item.sprite) {
+        document.getElementById('mImg').src = iconUrl(item.sprite);
+        artWrap.classList.remove('hidden');
+      } else {
+        artWrap.classList.add('hidden');
+      }
+      document.getElementById('mTitle').textContent = item.name;
+      const statusTxt = item.status === 'new' ? 'Brand New EN' : item.status === 'live_en' ? 'Newly Localized Live' : item.status === 'kr' ? 'Korean Teaser' : 'Sprite';
+      const parts = [item.cat, item.slot, statusTxt, item.crowned ? 'Crowned variant included' : ''].filter(Boolean);
+      document.getElementById('mSub').textContent = parts.join(' · ');
+
+      const loreEl = document.getElementById('mLore');
+      if (item.lore) { loreEl.textContent = item.lore; loreEl.classList.remove('hidden'); }
+      else { loreEl.classList.add('hidden'); }
+
+      document.getElementById('mCode').textContent = [item.key ? `Key ${item.key}` : '', item.sprite || ''].filter(Boolean).join(' · ');
+      const saveBtn = document.getElementById('mSaveBtn');
+      saveBtn.classList.toggle('hidden', !item.key);
+      saveBtn.textContent = saved.has(item.key) ? '★ Saved' : '☆ Save';
+      document.getElementById('modalBg').classList.remove('hidden');
     }
+
+    function closeModal() { document.getElementById('modalBg').classList.add('hidden'); }
 
     async function loadPatch(id) {
       PATCH_ID = id;
@@ -245,295 +514,317 @@
       SPRITE_TO_ITEM = new Map();
       for (const it of ITEMS) if (it.sprite && !SPRITE_TO_ITEM.has(it.sprite)) SPRITE_TO_ITEM.set(it.sprite, it);
 
-      document.getElementById('diffRange').textContent = `${DATA.meta.from} → ${DATA.meta.to}`;
-      document.getElementById('tabItemsCount').textContent = `(${ITEMS.length})`;
-      document.getElementById('tabGalCount').textContent = `(${DATA.gallery.length})`;
+      const tSel = document.getElementById('themeSelect');
+      tSel.innerHTML = `<option value="all">All Themes (${ITEMS.length})</option>` +
+        Object.keys(THEME_META).map(tid => {
+          const n = ITEMS.filter(x => x.theme === tid).length;
+          return n ? `<option value="${tid}">${esc(THEME_META[tid].title)} (${n})</option>` : '';
+        }).join('');
 
-      renderKPIs();
-      renderOverview();
-      buildFilters();
-      renderCards();
-      renderSystems();
-      renderAudio();
+      renderHighlights();
       switchTab(activeTab);
     }
 
-    function renderKPIs() {
-      const enNew = ITEMS.filter(x => x.status === 'new').length;
-      const enLive = ITEMS.filter(x => x.status === 'live_en').length;
-      const withIc = ITEMS.filter(x => !!x.sprite).length;
-      const list = [
-        ['Unique Items', ITEMS.length, `${withIc} with icons · +${DATA.meta.crownedFolded} crowned`, 'items', 'all'],
-        ['English Ready', enNew + enLive, `${enNew} new · ${enLive} newly localized`, 'items', 'en_all'],
-        ['Sprite Gallery', DATA.gallery.length, 'All newly added icons', 'gallery', null],
-        ['Card Season', DATA.cardTitles.length + ' cards', Math.max(0, DATA.albums.length - 1) + ' albums + Wild Cards', 'cards', null]
-      ];
-      const el = document.getElementById('kpiStrip');
-      el.innerHTML = list.map((k, i) => `<button type="button" class="kpi" data-k="${i}"><div class="muted">${esc(k[0])}</div><div class="kpi-v">${esc(k[1])}</div><div class="muted">${esc(k[2])}</div></button>`).join('');
-      el.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
-        const k = list[Number(b.dataset.k)];
-        if (k[4]) { fStatus = k[4]; fTheme = 'all'; fCat = 'all'; syncFilters(); }
-        switchTab(k[3]);
-      }));
-    }
-
-    function renderOverview() {
+    function renderHighlights() {
       const cnt = { new: 0, live_en: 0, kr: 0 }, byT = {};
       for (const it of ITEMS) { cnt[it.status]++; byT[it.theme] = (byT[it.theme] || 0) + 1; }
       const tot = Math.max(1, ITEMS.length);
-      const presentThemes = Object.keys(THEME_META).filter(t => byT[t] || t === 'cards' || t === 'excavation_qol');
-      const liveT = presentThemes.filter(t => THEME_META[t].group === 'live');
-      const krT = presentThemes.filter(t => THEME_META[t].group === 'kr');
+      const present = Object.keys(THEME_META).filter(t => byT[t] || t === 'cards' || t === 'excavation_qol');
+      const liveT = present.filter(t => THEME_META[t].group === 'live');
+      const krT = present.filter(t => THEME_META[t].group === 'kr');
 
       const themeCard = id => {
         const m = THEME_META[id];
         const tItems = ITEMS.filter(x => x.theme === id);
         const imgs = [];
         for (const it of tItems) if (it.sprite && !imgs.includes(it.sprite) && imgs.length < 4) imgs.push(it.sprite);
+        const badgeTxt = id === 'cards' ? `${DATA.cardTitles.length} cards` : id === 'excavation_qol' ? 'Systems' : `${byT[id] || 0}`;
         return `
-          <button type="button" class="card" data-jump="${id}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+          <button type="button" class="theme-card" data-jump="${id}">
             <div>
-              <div class="row between" style="margin-bottom:6px">
-                <div class="row" style="gap:7px"><span class="dot" style="background:${m.color}"></span><strong>${esc(m.title)}</strong></div>
-                <span class="badge mono">${byT[id] || 0}</span>
+              <div class="theme-card-top">
+                <div class="theme-card-name">${esc(m.title)}</div>
+                <span class="sec-count">${esc(badgeTxt)}</span>
               </div>
-              <div class="muted">${esc(m.desc)}</div>
+              <div class="theme-card-desc">${esc(m.desc)}</div>
             </div>
-            ${imgs.length ? `<div class="row" style="gap:6px;padding-top:8px;border-top:1px solid var(--border)">${imgs.map(sp => `<span class="pedestal" style="width:42px;height:42px;flex:0 0 42px"><img src="${iconUrl(sp)}" loading="lazy" alt="" /></span>`).join('')}</div>` : ''}
+            ${imgs.length ? `<div class="theme-previews">${imgs.map(sp => `<span class="theme-thumb-art"><img src="${iconUrl(sp)}" loading="lazy" alt="" /></span>`).join('')}</div>` : ''}
           </button>`;
       };
 
-      const el = document.getElementById('panel-overview');
+      const el = document.getElementById('panel-highlights');
       el.innerHTML = `
-        <div class="card">
-          <div class="row between"><strong>Release Readiness</strong><span class="mono muted">${ITEMS.length} items · ${DATA.gallery.length} new sprites</span></div>
-          <div class="bar">
-            <div style="width:${(cnt.new/tot*100).toFixed(1)}%;background:var(--primary)"></div>
-            <div style="width:${(cnt.live_en/tot*100).toFixed(1)}%;background:var(--success)"></div>
-            <div style="width:${(cnt.kr/tot*100).toFixed(1)}%;background:var(--warning)"></div>
+        <section class="hero">
+          <div class="hero-top">
+            <h1 class="hero-title">${esc(DATA.meta.to)}</h1>
+            <span class="sec-count">vs ${esc(DATA.meta.from)}</span>
           </div>
-          <div class="row" style="gap:16px;font-size:12px">
-            <span><span class="dot" style="background:var(--primary)"></span> Brand New EN: <strong>${cnt.new}</strong></span>
-            <span><span class="dot" style="background:var(--success)"></span> Newly Localized Live: <strong>${cnt.live_en}</strong></span>
-            <span><span class="dot" style="background:var(--warning)"></span> KR Teasers: <strong>${cnt.kr}</strong></span>
+          <div class="hero-sub">${ITEMS.length} unique items (+${DATA.meta.crownedFolded} crowned) · ${DATA.cardTitles.length} cards · ${DATA.bgm.added.length} new BGM</div>
+          <div class="readiness-bar">
+            <div style="width:${(cnt.new/tot*100).toFixed(1)}%;background:var(--accent-sky)"></div>
+            <div style="width:${(cnt.live_en/tot*100).toFixed(1)}%;background:var(--accent-mint)"></div>
+            <div style="width:${(cnt.kr/tot*100).toFixed(1)}%;background:var(--accent-gold)"></div>
           </div>
-        </div>
-        ${DATA.collages && DATA.collages.length ? `<div class="grid-2">${DATA.collages.map(c => `<img class="collage-img" src="patches/${PATCH_ID}/${c}" alt="Patch Collage" loading="lazy" />`).join('')}</div>` : ''}
-        <div><h3 style="margin:0 0 10px;font-size:15px">Live &amp; Imminent Content (English)</h3><div class="grid-3">${liveT.map(themeCard).join('')}</div></div>
-        ${krT.length ? `<div><h3 style="margin:0 0 10px;font-size:15px">Upcoming Teasers (Korean Placeholders)</h3><div class="grid-3">${krT.map(themeCard).join('')}</div></div>` : ''}
+          <div class="readiness-legend">
+            <button type="button" class="legend-btn" data-langjump="en"><span class="dot" style="background:var(--accent-sky)"></span>New EN <strong>${cnt.new}</strong></button>
+            <button type="button" class="legend-btn" data-langjump="en"><span class="dot" style="background:var(--accent-mint)"></span>Live Localized <strong>${cnt.live_en}</strong></button>
+            <button type="button" class="legend-btn" data-langjump="kr"><span class="dot" style="background:var(--accent-gold)"></span>KR Teasers <strong>${cnt.kr}</strong></button>
+          </div>
+        </section>
+
+        ${DATA.collages && DATA.collages.length ? `<div class="collage-grid">${DATA.collages.map(c => `<img class="collage-img" src="patches/${PATCH_ID}/${c}" alt="Patch Highlights" loading="lazy" />`).join('')}</div>` : ''}
+
+        <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-mint)"></span>Live &amp; Imminent</h2><span class="sec-count">Tap any theme to browse</span></div>
+        <div class="theme-grid">${liveT.map(themeCard).join('')}</div>
+
+        ${krT.length ? `
+          <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-gold)"></span>Upcoming KR Teasers</h2><span class="sec-count">Unlocalized placeholders</span></div>
+          <div class="theme-grid">${krT.map(themeCard).join('')}</div>
+        ` : ''}
       `;
+
       el.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.jump;
         if (THEME_META[id].jumpTab) return switchTab(THEME_META[id].jumpTab);
-        fTheme = id; fStatus = 'all'; fCat = 'all'; q = ''; document.getElementById('searchInput').value = '';
-        syncFilters(); switchTab('items');
+        fTheme = id; fLang = 'all'; q = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('themeSelect').value = fTheme;
+        document.querySelectorAll('#langRail .seg-btn').forEach(x => x.dataset.active = String(x.dataset.lang === 'all'));
+        switchTab('items');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
-    }
-
-    function buildFilters() {
-      const tSel = document.getElementById('themeSelect');
-      tSel.innerHTML = `<option value="all">All Themes (${ITEMS.length})</option>` +
-        Object.keys(THEME_META).map(id => {
-          const n = ITEMS.filter(x => x.theme === id).length;
-          return n ? `<option value="${id}">${esc(THEME_META[id].title)} (${n})</option>` : '';
-        }).join('');
-
-      const cCnt = {}; for (const it of ITEMS) cCnt[it.cat] = (cCnt[it.cat] || 0) + 1;
-      const cats = Object.keys(cCnt).sort((a,b) => cCnt[b] - cCnt[a]);
-      document.getElementById('categoryPills').innerHTML =
-        `<button type="button" class="pill" data-cat="all" data-active="true">All Categories</button>` +
-        cats.map(c => `<button type="button" class="pill" data-cat="${esc(c)}">${esc(c)} <span class="mono">${cCnt[c]}</span></button>`).join('');
-      document.querySelectorAll('#categoryPills [data-cat]').forEach(b => b.addEventListener('click', () => { fCat = b.dataset.cat; syncFilters(); renderItems(); }));
-
-      const gCnt = {}; for (const [, c] of DATA.gallery) gCnt[c] = (gCnt[c] || 0) + 1;
-      document.getElementById('galCatPills').innerHTML =
-        `<button type="button" class="pill" data-gcat="all" data-active="true">All (${DATA.gallery.length})</button>` +
-        Object.keys(gCnt).map(c => `<button type="button" class="pill" data-gcat="${c}">${esc(GAL_LABELS[c] || c)} <span class="mono">${gCnt[c]}</span></button>`).join('');
-      document.querySelectorAll('#galCatPills [data-gcat]').forEach(b => b.addEventListener('click', () => {
-        gCat = b.dataset.gcat;
-        document.querySelectorAll('#galCatPills [data-gcat]').forEach(x => x.dataset.active = String(x.dataset.gcat === gCat));
-        renderGallery();
+      el.querySelectorAll('[data-langjump]').forEach(b => b.addEventListener('click', () => {
+        fTheme = 'all'; fLang = b.dataset.langjump; q = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('themeSelect').value = 'all';
+        document.querySelectorAll('#langRail .seg-btn').forEach(x => x.dataset.active = String(x.dataset.lang === fLang));
+        switchTab('items');
       }));
-    }
-
-    function syncFilters() {
-      document.getElementById('themeSelect').value = fTheme;
-      document.getElementById('groupSelect').value = gMode;
-      document.querySelectorAll('#statusPills [data-status]').forEach(b => b.dataset.active = String(b.dataset.status === fStatus));
-      document.querySelectorAll('#categoryPills [data-cat]').forEach(b => b.dataset.active = String(b.dataset.cat === fCat));
     }
 
     function renderItems() {
       const list = ITEMS.filter(it => {
-        if (fStatus === 'en_all' && it.status === 'kr') return false;
-        if (fStatus === 'new' && it.status !== 'new') return false;
-        if (fStatus === 'live_en' && it.status !== 'live_en') return false;
-        if (fStatus === 'kr' && it.status !== 'kr') return false;
-        if (fStatus === 'with_icon' && !it.sprite) return false;
-        if (fStatus === 'saved' && !saved.has(it.key)) return false;
+        if (fLang === 'en' && it.status === 'kr') return false;
+        if (fLang === 'kr' && it.status !== 'kr') return false;
         if (fTheme !== 'all' && it.theme !== fTheme) return false;
-        if (fCat !== 'all' && it.cat !== fCat) return false;
         if (q && !`${it.name} ${it.lore} ${it.key} ${it.cat} ${it.sprite}`.toLowerCase().includes(q)) return false;
         return true;
       });
-      document.getElementById('itemsSummary').textContent = `Showing ${list.length} of ${ITEMS.length} items (${list.filter(x => x.sprite).length} with icons)`;
-      const sortVis = arr => [...arr].sort((a,b) => (b.sprite ? 1 : 0) - (a.sprite ? 1 : 0));
-      const card = it => {
-        const col = it.status === 'new' ? 'var(--primary)' : it.status === 'live_en' ? 'var(--success)' : 'var(--warning)';
-        const lbl = it.status === 'new' ? 'New EN' : it.status === 'live_en' ? 'Live EN' : 'KR Teaser';
-        const st = saved.has(it.key);
-        return `
-          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
-            <div style="display:flex;gap:10px;align-items:flex-start">
-              ${it.sprite ? `<button type="button" class="pedestal" data-zk="${esc(it.key)}"><img src="${iconUrl(it.sprite)}" loading="lazy" alt="" /></button>` : ''}
-              <div style="flex:1;min-width:0">
-                <div class="row between" style="align-items:flex-start;gap:6px">
-                  <button type="button" class="item-name" data-cp="${esc(it.name)} (${esc(it.key)})">${esc(it.name)}</button>
-                  <button type="button" class="btn" data-st="${esc(it.key)}" style="padding:2px 7px;font-size:12px">${st ? '★' : '☆'}</button>
-                </div>
-                ${it.lore ? `<div class="muted" style="margin-top:4px">${esc(it.lore)}</div>` : ''}
-              </div>
-            </div>
-            <div class="row between" style="padding-top:8px;border-top:1px solid var(--border)">
-              <div class="row" style="gap:5px">
-                <span class="badge"><span class="dot" style="background:${col}"></span>${lbl}</span>
-                ${it.crowned ? '<span class="badge">+Crowned</span>' : ''}
-                ${it.slot ? `<span class="badge">${esc(it.slot)}</span>` : ''}
-              </div>
-              <span class="mono muted">${esc(it.key)}</span>
-            </div>
-          </div>`;
-      };
-      const el = document.getElementById('itemsContainer');
-      if (!list.length) { el.innerHTML = '<div class="card muted" style="text-align:center;padding:28px">No matching items.</div>'; return; }
-      if (gMode === 'flat') {
-        el.innerHTML = `<div class="grid-3">${sortVis(list).map(card).join('')}</div>`;
-      } else {
-        const map = new Map();
-        for (const it of list) {
-          const k = gMode === 'category' ? it.cat : (THEME_META[it.theme]?.title || it.theme);
-          if (!map.has(k)) map.set(k, []);
-          map.get(k).push(it);
-        }
-        el.innerHTML = [...map.entries()].sort((a,b) => b[1].length - a[1].length).map(([k, arr]) => `
-          <details open><summary>${esc(k)} <span class="badge mono">${arr.length}</span></summary>
-            <div class="grid-3">${sortVis(arr).map(card).join('')}</div>
-          </details>`).join('');
-      }
-      el.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', () => copy(b.dataset.cp)));
-      el.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
-        const k = b.dataset.st; saved.has(k) ? saved.delete(k) : saved.add(k); updateSavedBtn(); renderItems();
-      }));
-      el.querySelectorAll('[data-zk]').forEach(b => b.addEventListener('click', () => {
-        const it = ITEMS.find(x => x.key === b.dataset.zk);
-        if (it) openLB(it.name, `${it.cat} · Key ${it.key}`, it.lore, it.sprite, `${it.name} (${it.key}) · ${it.sprite}`);
-      }));
-    }
 
-    function renderGallery() {
-      const list = DATA.gallery.filter(([sp, cat]) => {
-        if (gCat !== 'all' && cat !== gCat) return false;
-        const lnk = SPRITE_TO_ITEM.get(sp);
-        if (gLink === 'linked' && !lnk) return false;
-        if (gLink === 'unlinked' && lnk) return false;
-        if (gQ && !`${sp} ${cat} ${lnk ? lnk.name + ' ' + lnk.key : ''}`.toLowerCase().includes(gQ)) return false;
-        return true;
+      const el = document.getElementById('itemsContainer');
+      if (!list.length) {
+        el.innerHTML = `<div class="soft-card" style="text-align:center;color:var(--text-muted);padding:32px">No items match your filter.</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      for (const it of list) {
+        if (!groups.has(it.cat)) groups.set(it.cat, []);
+        groups.get(it.cat).push(it);
+      }
+
+      // Sort categories so icon-rich categories appear first
+      const sorted = [...groups.entries()].sort((a, b) => {
+        const aIc = a[1].filter(x => x.sprite).length;
+        const bIc = b[1].filter(x => x.sprite).length;
+        if ((bIc > 0) !== (aIc > 0)) return bIc > 0 ? 1 : -1;
+        return b[1].length - a[1].length;
       });
-      document.getElementById('galSummary').textContent = `Showing ${list.length} of ${DATA.gallery.length} new sprites`;
-      const el = document.getElementById('galGrid');
-      el.innerHTML = list.map(([sp, cat]) => {
-        const lnk = SPRITE_TO_ITEM.get(sp);
-        const lbl = lnk ? lnk.name : sp.replace(/^(mh_icon_|cos_icon_|icon_|box_icon_|package_icon_|pet_icon_|vehicle_icon_|house_icon_)/, '').replace(/_/g, ' ');
-        return `<button type="button" class="card" data-gsp="${esc(sp)}" data-gcat="${esc(cat)}" style="cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
-          <span class="pedestal" style="width:68px;height:68px;flex:0 0 68px"><img src="${iconUrl(sp)}" loading="lazy" alt="" /></span>
-          <div style="font-size:12px;font-weight:600;word-break:break-word">${esc(lbl)}</div>
-          <div class="muted" style="font-size:11px">${esc(GAL_LABELS[cat] || cat)}${lnk ? ' · Linked' : ''}</div>
-        </button>`;
+
+      el.innerHTML = sorted.map(([cat, arr]) => {
+        const visual = arr.filter(x => !!x.sprite);
+        const textOnly = arr.filter(x => !x.sprite);
+        return `
+          <details open class="cat-group">
+            <summary class="cat-summary">
+              <span class="cat-summary-left">${esc(cat)} <span class="sec-count">${arr.length}</span></span>
+              <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            ${visual.length ? `
+              <div class="art-grid">
+                ${visual.map(it => `
+                  <button type="button" class="art-tile ${saved.has(it.key) ? 'is-saved' : ''}" data-open="${esc(it.key)}">
+                    ${it.crowned || saved.has(it.key) ? `<span class="tile-pip">${it.crowned ? '♛' : ''}${saved.has(it.key) ? '★' : ''}</span>` : ''}
+                    <div class="art-stage"><img src="${iconUrl(it.sprite)}" loading="lazy" alt="${esc(it.name)}" /></div>
+                    <div class="art-name">${esc(it.name)}</div>
+                  </button>`).join('')}
+              </div>` : ''}
+            ${textOnly.length ? `
+              <div class="text-list">
+                ${textOnly.map(it => `
+                  <button type="button" class="text-row ${saved.has(it.key) ? 'is-saved' : ''}" data-open="${esc(it.key)}">
+                    <span class="text-row-name">${esc(it.name)}</span>
+                    <span class="text-row-meta">${esc(it.slot || (it.crowned ? '+Crowned' : (it.status === 'kr' ? 'KR' : '')))}</span>
+                  </button>`).join('')}
+              </div>` : ''}
+          </details>`;
       }).join('');
-      el.querySelectorAll('[data-gsp]').forEach(b => b.addEventListener('click', () => {
-        const sp = b.dataset.gsp, lnk = SPRITE_TO_ITEM.get(sp);
-        openLB(lnk ? lnk.name : sp, lnk ? `${lnk.cat} · Key ${lnk.key}` : b.dataset.gcat, lnk ? lnk.lore : '', sp, lnk ? `${lnk.name} (${lnk.key}) · ${sp}` : sp);
+
+      el.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+        const it = ITEMS.find(x => x.key === b.dataset.open);
+        if (it) openModal(it);
       }));
     }
 
     function renderCards() {
       const albums = DATA.albums.slice(1);
+      const qL = cardQ.trim().toLowerCase();
       const el = document.getElementById('panel-cards');
       el.innerHTML = `
-        <div class="card">
-          <div class="row between" style="margin-bottom:10px"><strong>Wild Cards</strong><span class="mono muted">25070400 · 25070401</span></div>
-          <div class="grid-2">
-            <div class="row"><img src="${iconUrl('icon_CardCollect_wildcard_permanent')}" style="width:52px;height:52px;object-fit:contain" onerror="this.style.display='none'" /><div><strong>Wild Card (Permanent)</strong><div class="muted">Exchange for any card in the Card Collection Event.</div></div></div>
-            <div class="row"><img src="${iconUrl('icon_CardCollect_wildcard_event')}" style="width:52px;height:52px;object-fit:contain" onerror="this.style.display='none'" /><div><strong>Wild Card (Season)</strong><div class="muted">Disappears when the season ends (blocked in final minute).</div></div></div>
+        <section class="hero" style="margin-bottom:14px">
+          <div class="hero-top">
+            <h2 class="hero-title" style="font-size:20px">${esc(DATA.albums[0] ? DATA.albums[0][1] : 'Card Season')}</h2>
+            <span class="sec-count">${albums.length} albums · ${DATA.cardTitles.length} cards</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <img src="${iconUrl('icon_CardCollect_wildcard_permanent')}" style="width:54px;height:54px;object-fit:contain" onerror="this.style.display='none'" />
+              <div><div style="font-weight:700;font-size:14px">Wild Card (Permanent)</div><div style="font-size:12px;color:var(--text-muted)">Exchange for any card in the Card Collection Event.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <img src="${iconUrl('icon_CardCollect_wildcard_event')}" style="width:54px;height:54px;object-fit:contain" onerror="this.style.display='none'" />
+              <div><div style="font-weight:700;font-size:14px">Wild Card (Season)</div><div style="font-size:12px;color:var(--text-muted)">Expires when season ends (blocked in final minute).</div></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="filter-bar"><input id="cardSearch" class="search-box" type="search" value="${esc(cardQ)}" placeholder="Search 16 albums or 128 card titles..." /></div>
+        <div class="panel-grid">
+          ${albums.map((a, i) => {
+            const slice = DATA.cardTitles.slice(i * 8, (i + 1) * 8);
+            const hitAlb = !qL || a[1].toLowerCase().includes(qL);
+            const vis = hitAlb ? slice : slice.filter(t => t.toLowerCase().includes(qL));
+            if (!vis.length) return '';
+            return `<div class="soft-card">
+              <div style="font-size:12px;color:var(--text-muted)">Album #${i + 1}</div>
+              <div style="font-weight:700;font-size:15px;margin-top:2px">${esc(a[1])}</div>
+              <div class="chip-wrap">${vis.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      const cs = document.getElementById('cardSearch');
+      cs.addEventListener('input', e => { cardQ = e.target.value; renderCards(); });
+      if (cardQ) { cs.focus(); cs.setSelectionRange(cardQ.length, cardQ.length); }
+    }
+
+    function renderMore() {
+      const qol = DATA.qol || {};
+      const galCats = [...new Set(DATA.gallery.map(x => x[1]))];
+      const galItems = DATA.gallery.filter(([, c]) => galCat === 'all' || c === galCat);
+
+      const el = document.getElementById('panel-more');
+      el.innerHTML = `
+        <div class="panel-grid" style="margin-bottom:20px">
+          <div class="soft-card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+              <img src="${iconUrl('icon_achieve_excavation')}" style="width:48px;height:48px;object-fit:contain" onerror="this.style.display='none'" />
+              <div>
+                <div style="font-family:var(--font-display);font-size:17px;font-weight:700">Excavation Challenge</div>
+                <div style="font-size:12px;color:var(--text-muted)">3700xxx series (beside Mining &amp; Craft)</div>
+              </div>
+            </div>
+            <div class="text-list" style="margin-top:6px">
+              ${(qol.excavation || []).map(x => `<div class="text-row" style="cursor:default"><div><div style="font-size:13px;font-weight:700">${esc(x[1])}</div><div style="font-size:12px;color:var(--text-muted)">${esc(x[2])}</div></div></div>`).join('')}
+            </div>
+          </div>
+
+          <div class="soft-card">
+            <div style="font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:8px">BGM Tracks</div>
+            <div style="font-size:12.5px;color:var(--accent-mint);font-weight:700;margin-bottom:4px">Added (+${DATA.bgm.added.length})</div>
+            <div class="chip-wrap" style="margin:0 0 12px">${DATA.bgm.added.map(b => `<span class="chip">${esc(b)}</span>`).join('')}</div>
+            <div style="font-size:12.5px;color:var(--accent-rose);font-weight:700;margin-bottom:4px">Removed (-${DATA.bgm.removed.length})</div>
+            <div class="chip-wrap" style="margin:0">${DATA.bgm.removed.map(b => `<span class="chip" style="text-decoration:line-through">${esc(b)}</span>`).join('')}</div>
           </div>
         </div>
-        <div class="grid-2">${albums.map((a, i) => `
-          <div class="card">
-            <div class="mono muted">Album #${i+1} · ${esc(a[0])}</div>
-            <strong style="display:block;margin:2px 0 8px">${esc(a[1])}</strong>
-            <div>${DATA.cardTitles.slice(i*8, (i+1)*8).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-          </div>`).join('')}</div>`;
+
+        <details class="cat-group">
+          <summary class="cat-summary">
+            <span class="cat-summary-left">QoL Systems &amp; Labels <span class="sec-count">Bag · Sort · Pets · Gear Stats</span></span>
+            <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="panel-grid">
+            <div class="soft-card"><strong>Bag Sub-Categories (${(qol.bagCategories||[]).length})</strong><div class="chip-wrap">${(qol.bagCategories||[]).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+            <div class="soft-card"><strong>Sort &amp; Filter (${(qol.sortOptions||[]).length})</strong><div class="chip-wrap">${(qol.sortOptions||[]).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+            <div class="soft-card"><strong>Pet Categories &amp; Guides (${(qol.petCategories||[]).length + (qol.petGuides||[]).length})</strong><div class="chip-wrap" style="max-height:200px;overflow:auto">${[...(qol.petCategories||[]), ...(qol.petGuides||[])].map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+            <div class="soft-card"><strong>Gear Stat Labels (${(qol.gearStats||[]).length})</strong><div class="chip-wrap" style="max-height:200px;overflow:auto">${(qol.gearStats||[]).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+          </div>
+        </details>
+
+        <details open class="cat-group">
+          <summary class="cat-summary">
+            <span class="cat-summary-left">All New Sprites <span class="sec-count">${DATA.gallery.length}</span></span>
+            <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="filter-bar">
+            <select id="galCatSel" class="patch-select" style="max-width:240px">
+              <option value="all">All Sprite Bundles (${DATA.gallery.length})</option>
+              ${galCats.map(c => `<option value="${c}" ${galCat===c?'selected':''}>${esc(GAL_LABELS[c] || c)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="art-grid">
+            ${galItems.map(([sp, cat]) => {
+              const lnk = SPRITE_TO_ITEM.get(sp);
+              const lbl = lnk ? lnk.name : sp.replace(/^(mh_icon_|cos_icon_|icon_|box_icon_|package_icon_|pet_icon_|vehicle_icon_|house_icon_)/, '').replace(/_/g, ' ');
+              return `<button type="button" class="art-tile" data-gsp="${esc(sp)}" data-gcat="${esc(cat)}">
+                <div class="art-stage"><img src="${iconUrl(sp)}" loading="lazy" alt="${esc(lbl)}" /></div>
+                <div class="art-name">${esc(lbl)}</div>
+              </button>`;
+            }).join('')}
+          </div>
+        </details>
+      `;
+
+      document.getElementById('galCatSel').addEventListener('change', e => { galCat = e.target.value; renderMore(); });
+      el.querySelectorAll('[data-gsp]').forEach(b => b.addEventListener('click', () => {
+        const sp = b.dataset.gsp, lnk = SPRITE_TO_ITEM.get(sp);
+        openModal(lnk || { name: sp, cat: GAL_LABELS[b.dataset.gcat] || b.dataset.gcat, status: 'sprite', sprite: sp, lore: '' });
+      }));
     }
 
-    function renderSystems() {
-      const qol = DATA.qol || {};
-      const panels = [
-        ['Excavation Challenge & Achievement Gate', qol.excavation || [], true],
-        ['Bag Sub-Categories (' + (qol.bagCategories||[]).length + ')', qol.bagCategories || []],
-        ['Sort & Filter Controls (' + (qol.sortOptions||[]).length + ')', qol.sortOptions || []],
-        ['Pet Categories & Guides (' + ((qol.petCategories||[]).length + (qol.petGuides||[]).length) + ')', [...(qol.petCategories||[]), ...(qol.petGuides||[])]],
-        ['Gear & Tool Stat Labels (' + (qol.gearStats||[]).length + ')', qol.gearStats || []]
-      ];
-      document.getElementById('panel-systems').innerHTML = panels.map(([title, arr, isExc]) => `
-        <div class="card">
-          <strong style="display:block;margin-bottom:8px">${esc(title)}</strong>
-          ${isExc ? `<div class="grid-2">${arr.map(x => `<div class="row" style="background:var(--card2);padding:10px;border-radius:10px">
-            ${x[0]!=='35977' ? `<img src="${iconUrl('icon_achieve_excavation')}" style="width:42px;height:42px;object-fit:contain" onerror="this.style.display='none'" />` : ''}
-            <div><strong>${esc(x[1])}</strong> <span class="mono muted">${esc(x[0])}</span><div class="muted">${esc(x[2])}</div></div></div>`).join('')}</div>`
-            : `<div style="max-height:220px;overflow:auto">${arr.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`}
-        </div>`).join('');
-    }
-
-    function renderAudio() {
-      document.getElementById('panel-audio').innerHTML = `
-        <div class="card grid-2">
-          <div><strong style="color:var(--success)">Added BGM (+${DATA.bgm.added.length})</strong><ul class="mono">${DATA.bgm.added.map(x => `<li>+ ${esc(x)}</li>`).join('')}</ul></div>
-          <div><strong style="color:var(--danger)">Removed BGM (-${DATA.bgm.removed.length})</strong><ul class="mono muted">${DATA.bgm.removed.map(x => `<li style="text-decoration:line-through">${esc(x)}</li>`).join('')}</ul></div>
-        </div>
-        <div class="card">
-          <strong style="display:block;margin-bottom:10px">New UI Sprites by Bundle</strong>
-          ${DATA.spritesByCat.map(([c, n]) => `<div class="row between mono" style="padding:4px 0;border-bottom:1px solid var(--border)"><span>${esc(c)}</span><span>+${n}</span></div>`).join('')}
-        </div>`;
-    }
-
-    // Wire UI
-    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    // Theme persistence (Midnight default | Kaia Island light)
+    const savedTheme = localStorage.getItem('pt_patch_theme') || 'midnight';
+    document.documentElement.dataset.theme = savedTheme;
     document.getElementById('themeBtn').addEventListener('click', () => {
-      const el = document.documentElement;
-      el.dataset.theme = el.dataset.theme === 'dark' ? 'light' : 'dark';
+      const next = document.documentElement.dataset.theme === 'kaia' ? 'midnight' : 'kaia';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('pt_patch_theme', next); } catch {}
     });
+
+    // Global wiring
+    document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.getElementById('searchInput').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); renderItems(); });
     document.getElementById('themeSelect').addEventListener('change', e => { fTheme = e.target.value; renderItems(); });
-    document.getElementById('groupSelect').addEventListener('change', e => { gMode = e.target.value; renderItems(); });
-    document.querySelectorAll('#statusPills [data-status]').forEach(b => b.addEventListener('click', () => { fStatus = b.dataset.status; syncFilters(); renderItems(); }));
-    document.getElementById('galSearch').addEventListener('input', e => { gQ = e.target.value.trim().toLowerCase(); renderGallery(); });
-    document.querySelectorAll('#galLinkPills [data-glink]').forEach(b => b.addEventListener('click', () => {
-      gLink = b.dataset.glink;
-      document.querySelectorAll('#galLinkPills [data-glink]').forEach(x => x.dataset.active = String(x.dataset.glink === gLink));
-      renderGallery();
+    document.querySelectorAll('#langRail .seg-btn').forEach(b => b.addEventListener('click', () => {
+      fLang = b.dataset.lang;
+      document.querySelectorAll('#langRail .seg-btn').forEach(x => x.dataset.active = String(x.dataset.lang === fLang));
+      renderItems();
     }));
+
+    document.getElementById('mCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBg').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+    document.getElementById('mCopyBtn').addEventListener('click', () => {
+      if (!modalItem) return;
+      copy([modalItem.name, modalItem.key ? `(${modalItem.key})` : '', modalItem.sprite || ''].filter(Boolean).join(' '));
+    });
+    document.getElementById('mSaveBtn').addEventListener('click', () => {
+      if (!modalItem || !modalItem.key) return;
+      if (saved.has(modalItem.key)) saved.delete(modalItem.key); else saved.add(modalItem.key);
+      document.getElementById('mSaveBtn').textContent = saved.has(modalItem.key) ? '★ Saved' : '☆ Save';
+      syncSavedDock();
+      if (activeTab === 'items') renderItems();
+    });
     document.getElementById('copySavedBtn').addEventListener('click', () => {
       const md = ITEMS.filter(x => saved.has(x.key)).map(x => `- **${x.name}** (\`${x.key}\` · ${x.cat})${x.lore ? ` — *${x.lore}*` : ''}`).join('\n');
       copy(md);
     });
-    document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
-    document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) document.getElementById('lightbox').classList.add('hidden'); });
-    document.getElementById('lbCopy').addEventListener('click', () => copy(lbCopyVal));
+    document.getElementById('clearSavedBtn').addEventListener('click', () => {
+      saved.clear(); syncSavedDock(); if (activeTab === 'items') renderItems();
+    });
 
-    // Boot: load patch archive index
+    syncSavedDock();
     fetch('patches/index.json').then(r => r.json()).then(idx => {
       const sel = document.getElementById('patchSelect');
-      sel.innerHTML = idx.patches.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join('');
+      sel.innerHTML = idx.patches.map(p => `<option value="${esc(p.id)}">${esc(p.id)}</option>`).join('');
       const req = new URLSearchParams(location.search).get('patch');
       const initial = idx.patches.some(p => p.id === req) ? req : idx.patches[0].id;
       sel.value = initial;
