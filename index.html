@@ -596,6 +596,7 @@
             <span class="sec-count">vs ${esc(DATA.meta.from)}</span>
           </div>
           <div class="hero-sub">${DATA.gallery.length} new sprites · ${ITEMS.length} items · ${DATA.cardTitles.length} cards · ${remC.total} removed</div>
+          ${DATA.ko && Object.keys(DATA.ko).length ? '<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Note: Unreleased future items are translated from Korean game files — official English names may differ when released.</div>' : ''}
         </section>
 
         <div class="sec-head"><h2 class="sec-title">Browse by Category</h2><span class="sec-count">Tap any section</span></div>
