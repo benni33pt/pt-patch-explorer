@@ -550,7 +550,7 @@
           id: 'cards',
           title: 'Cards & Wild Cards',
           desc: (DATA.albums[0] ? DATA.albums[0][1] : 'Card Season') + ' + Wild Cards.',
-          count: `${DATA.cardTitles.length} cards`,
+          count: `${Math.max(0, DATA.albums.length - 1)} albums`,
           previews: ['icon_CardCollect_wildcard_permanent', 'icon_CardCollect_wildcard_event'].filter(s => DATA.gallery.some(g => g[0] === s))
         },
         {
@@ -724,7 +724,7 @@
       const albums = DATA.albums.slice(1);
       const seasonName = DATA.albums[0] ? DATA.albums[0][1] : 'Card Season';
 
-      app.innerHTML = backBar(seasonName, `${DATA.cardTitles.length} cards`) + `
+      app.innerHTML = backBar(seasonName, `${albums.length} albums`) + `
         <details class="cat-group">
           <summary class="cat-summary"><span class="cat-summary-left">Wild Cards <span class="sec-count">2</span></span>${chevSvg()}</summary>
           <div class="art-grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">
@@ -739,16 +739,12 @@
           </div>
         </details>
 
-        ${albums.map((a, i) => {
-          const cards = DATA.cardTitles.slice(i * 8, (i + 1) * 8);
-          return `
-            <details class="cat-group">
-              <summary class="cat-summary"><span class="cat-summary-left">Album #${i + 1} · ${esc(a[1])} <span class="sec-count">${cards.length}</span></span>${chevSvg()}</summary>
-              <div class="clean-list">
-                ${cards.map((t, j) => `<div class="clean-row is-static"><span class="row-name">${esc(t)}</span><span class="row-meta">#${j + 1}</span></div>`).join('')}
-              </div>
-            </details>`;
-        }).join('')}
+        <details class="cat-group">
+          <summary class="cat-summary"><span class="cat-summary-left">Albums <span class="sec-count">${albums.length}</span></span>${chevSvg()}</summary>
+          <div class="clean-list">
+            ${albums.map((a, i) => `<div class="clean-row is-static"><span class="row-name">${esc(a[1])}</span><span class="row-meta">#${i + 1}</span></div>`).join('')}
+          </div>
+        </details>
       `;
     }
 
