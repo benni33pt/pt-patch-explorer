@@ -1,0 +1,235 @@
+{
+  "patchId": "patch_2026_12_28",
+  "from": "baseline_2026_12_21",
+  "to": "patch_2026_12_28",
+  "generatedAt": "2026-12-28T21:41:03.955Z",
+  "counts": {
+    "uniqueItems": 626,
+    "crownedFolded": 57,
+    "enNew": 286,
+    "enLive": 122,
+    "krTeasers": 218,
+    "linkedIcons": 217,
+    "galleryIcons": 381,
+    "cardAlbums": 16,
+    "cards": 128,
+    "spritesAdded": 1165,
+    "stringsAdded": 1562
+  },
+  "seasonTitle": "Memories of 2026 and Kaia in 2027",
+  "bgm": {
+    "added": [
+      "bgm_auld_lang_syne_01",
+      "bgm_square_2027happynewyear",
+      "bgm_square_2027happynewyear_02"
+    ],
+    "removed": [
+      "bgm_event_frost_dragon",
+      "bgm_event_orgelvillage"
+    ]
+  },
+  "byTheme": {
+    "hotspring": {
+      "count": 94,
+      "samples": [
+        "Hot Spring Bedding",
+        "Hot Spring Bench",
+        "Hot Spring Seat Cushion",
+        "Malatang Low Dining Table",
+        "Hot Spring Reception Counter"
+      ],
+      "kr": false
+    },
+    "mecha_dragon": {
+      "count": 13,
+      "samples": [
+        "Dragon Commander Chair",
+        "Mecha Tactical Briefing Table",
+        "Mecha Security Partition",
+        "Dragon Operations Base Flag",
+        "Origin Mecha Dragon"
+      ],
+      "kr": false
+    },
+    "black_sea": {
+      "count": 14,
+      "samples": [
+        "Darkness Chair",
+        "Darkness Table",
+        "Black Sea Bottle Aquarium (XL)",
+        "Blue Wraith Candlestick",
+        "Wraith's Treasure Chest"
+      ],
+      "kr": false
+    },
+    "blue_moon": {
+      "count": 16,
+      "samples": [
+        "Moonlit Forest Swing",
+        "Blue Moon Oath Teddy Bear",
+        "Moon Fragment Pavilion",
+        "Blue Moon Display Stand",
+        "Blue Moon Oath Season"
+      ],
+      "kr": false
+    },
+    "popping_planet": {
+      "count": 11,
+      "samples": [
+        "Alien Lounge Sofa",
+        "Popping Planet Teddy Bear",
+        "Beep-Boop Space Aquarium (XL)",
+        "Space Signal Portal",
+        "Bubbly Space Photo Zone"
+      ],
+      "kr": false
+    },
+    "kr_chocolate": {
+      "count": 85,
+      "samples": [
+        "봉봉 베어 소파",
+        "봉봉 쇼콜라 매대",
+        "쇼콜라 캐슬 기둥",
+        "쇼콜라 캐슬 파티션",
+        "쇼콜라 캐슬 성문"
+      ],
+      "kr": true
+    },
+    "kr_penthouse": {
+      "count": 32,
+      "samples": [
+        "럭셔리 대형 식탁",
+        "월넛 사이드 테이블",
+        "레이디 티 테이블",
+        "럭셔리 유리 문",
+        "럭셔리 원목 문"
+      ],
+      "kr": true
+    },
+    "general": {
+      "count": 132,
+      "samples": [
+        "Hologram Critter Terrarium",
+        "Rainbow Bunny",
+        "White Lion King",
+        "Pink Burst Mini Car",
+        "Dark Shadow Mini Car"
+      ],
+      "kr": false
+    },
+    "kr_seollal": {
+      "count": 44,
+      "samples": [
+        "아기 양 펫 알",
+        "아기 양 펫 1",
+        "아기 양 펫 2",
+        "아기 양 펫 3",
+        "아기 양 펫 4"
+      ],
+      "kr": true
+    },
+    "winter_cotton": {
+      "count": 39,
+      "samples": [
+        "White Fluffy Teddy",
+        "Pink Fluffy Teddy",
+        "Yellow Fluffy Teddy",
+        "Sky Blue Fluffy Teddy",
+        "Lavender Fluffy Teddy"
+      ],
+      "kr": false
+    },
+    "face_dump": {
+      "count": 4,
+      "samples": [
+        "Face Dump #1 Draw",
+        "Face Dump #2 Draw"
+      ],
+      "kr": false
+    },
+    "cards": {
+      "count": 5,
+      "samples": [
+        "Wild Card (Permanent)",
+        "Wild Card (Season)",
+        "Contains 1 Wild Card.",
+        "\"해피\" 슈퍼스타",
+        "Exchange them for cards of your choice in the Card Collection Event!"
+      ],
+      "kr": false
+    },
+    "fortune": {
+      "count": 73,
+      "samples": [
+        "Three-Leaf Clover Seed",
+        "Four-Leaf Clover Seed",
+        "Three-Leaf Clover",
+        "Four-Leaf Clover",
+        "Prophet"
+      ],
+      "kr": false
+    },
+    "kr_other": {
+      "count": 57,
+      "samples": [
+        "무지개 당근 씨앗",
+        "무지개 당근",
+        "술술 풀리는 슈퍼스타",
+        "아티스트 댄스 1종",
+        "고스트 드릴 트윈테일"
+      ],
+      "kr": true
+    },
+    "newyear2027": {
+      "count": 4,
+      "samples": [
+        "2027",
+        "2027 New Year's Glasses",
+        "2027 New Year's Hat",
+        "2027 Fireworks"
+      ],
+      "kr": false
+    },
+    "excavation_qol": {
+      "count": 3,
+      "samples": [
+        "Your achievement level is too low to use this feature.\\nPlease level up and try again.",
+        "Novice Excavator",
+        "Expert Excavator"
+      ],
+      "kr": false
+    }
+  },
+  "excavation": [
+    [
+      "3700005",
+      "Novice Excavator",
+      "Use a shovel to dig up buried items. (KO: 발굴 초보)"
+    ],
+    [
+      "3700006",
+      "Expert Excavator",
+      "Tier 2 in the 3700xxx Excavation Challenge series (KO: 발굴 전문가)"
+    ],
+    [
+      "icon",
+      "icon_achieve_excavation.png",
+      "Added to achievement texture bundle beside dig & craft"
+    ],
+    [
+      "35977",
+      "Achievement Level Gate",
+      "Your achievement level is too low to use this feature.\\nPlease level up and try again."
+    ]
+  ],
+  "qolCounts": {
+    "bagCategories": 47,
+    "sortOptions": 20,
+    "petCategories": 35,
+    "gearStats": 116
+  },
+  "collages": [
+    "collages/highlights.png",
+    "collages/catalog_grid.png"
+  ]
+}
