@@ -369,6 +369,7 @@
         <button type="button" class="nav-tab" data-tab="highlights" data-active="true">Highlights</button>
         <button type="button" class="nav-tab" data-tab="items">Items</button>
         <button type="button" class="nav-tab" data-tab="cards">Cards</button>
+        <button type="button" class="nav-tab" data-tab="removed">Removed</button>
         <button type="button" class="nav-tab" data-tab="more">More</button>
       </nav>
     </div>
@@ -393,7 +394,10 @@
     <!-- TAB 3: CARDS -->
     <main id="panel-cards" class="hidden"></main>
 
-    <!-- TAB 4: MORE (EXCAVATION, QOL, BGM, SPRITE GALLERY) -->
+    <!-- TAB 4: REMOVED FROM GAME -->
+    <main id="panel-removed" class="hidden"></main>
+
+    <!-- TAB 5: MORE (EXCAVATION, QOL, BGM, SPRITE GALLERY) -->
     <main id="panel-more" class="hidden"></main>
   </div>
 
@@ -470,9 +474,10 @@
     function switchTab(t) {
       activeTab = t;
       document.querySelectorAll('.nav-tab').forEach(b => b.dataset.active = String(b.dataset.tab === t));
-      ['highlights','items','cards','more'].forEach(id => document.getElementById('panel-' + id).classList.toggle('hidden', id !== t));
+      ['highlights','items','cards','removed','more'].forEach(id => document.getElementById('panel-' + id).classList.toggle('hidden', id !== t));
       if (t === 'items') renderItems();
       if (t === 'cards') renderCards();
+      if (t === 'removed') renderRemoved();
       if (t === 'more') renderMore();
     }
 
@@ -486,7 +491,7 @@
         artWrap.classList.add('hidden');
       }
       document.getElementById('mTitle').textContent = item.name;
-      const statusTxt = item.status === 'new' ? 'Brand New EN' : item.status === 'live_en' ? 'Newly Localized Live' : item.status === 'kr' ? 'Korean Teaser' : 'Sprite';
+      const statusTxt = item.status === 'new' ? 'Brand New EN' : item.status === 'live_en' ? 'Newly Localized Live' : item.status === 'kr' ? 'Korean Teaser' : item.status === 'removed' ? 'Removed from Game' : 'Sprite';
       const parts = [item.cat, item.slot, statusTxt, item.crowned ? 'Crowned variant included' : ''].filter(Boolean);
       document.getElementById('mSub').textContent = parts.join(' · ');
 
@@ -552,6 +557,9 @@
           </button>`;
       };
 
+      const rem = DATA.removed || {};
+      const remTotal = (rem.bundles || []).length + (rem.bgm || []).length + Object.values(rem.sprites || {}).reduce((a, b) => a + b.length, 0) + Object.values(rem.strings || {}).reduce((a, b) => a + b.length, 0);
+
       const el = document.getElementById('panel-highlights');
       el.innerHTML = `
         <section class="hero">
@@ -559,7 +567,7 @@
             <h1 class="hero-title">${esc(DATA.meta.to)}</h1>
             <span class="sec-count">vs ${esc(DATA.meta.from)}</span>
           </div>
-          <div class="hero-sub">${ITEMS.length} unique items (+${DATA.meta.crownedFolded} crowned) · ${DATA.cardTitles.length} cards · ${DATA.bgm.added.length} new BGM</div>
+          <div class="hero-sub">${ITEMS.length} unique items (+${DATA.meta.crownedFolded} crowned) · ${DATA.cardTitles.length} cards · ${DATA.bgm.added.length} new BGM${remTotal ? ` · ${remTotal} removed` : ''}</div>
           <div class="readiness-bar">
             <div style="width:${(cnt.new/tot*100).toFixed(1)}%;background:var(--accent-sky)"></div>
             <div style="width:${(cnt.live_en/tot*100).toFixed(1)}%;background:var(--accent-mint)"></div>
@@ -569,10 +577,9 @@
             <button type="button" class="legend-btn" data-langjump="en"><span class="dot" style="background:var(--accent-sky)"></span>New EN <strong>${cnt.new}</strong></button>
             <button type="button" class="legend-btn" data-langjump="en"><span class="dot" style="background:var(--accent-mint)"></span>Live Localized <strong>${cnt.live_en}</strong></button>
             <button type="button" class="legend-btn" data-langjump="kr"><span class="dot" style="background:var(--accent-gold)"></span>KR Teasers <strong>${cnt.kr}</strong></button>
+            ${remTotal ? `<button type="button" class="legend-btn" id="heroRemovedBtn"><span class="dot" style="background:var(--accent-rose)"></span>Removed <strong>${remTotal}</strong></button>` : ''}
           </div>
         </section>
-
-        ${DATA.collages && DATA.collages.length ? `<div class="collage-grid">${DATA.collages.map(c => `<img class="collage-img" src="patches/${PATCH_ID}/${c}" alt="Patch Highlights" loading="lazy" />`).join('')}</div>` : ''}
 
         <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-mint)"></span>Live &amp; Imminent</h2><span class="sec-count">Tap any theme to browse</span></div>
         <div class="theme-grid">${liveT.map(themeCard).join('')}</div>
@@ -582,6 +589,9 @@
           <div class="theme-grid">${krT.map(themeCard).join('')}</div>
         ` : ''}
       `;
+
+      const remBtn = document.getElementById('heroRemovedBtn');
+      if (remBtn) remBtn.addEventListener('click', () => switchTab('removed'));
 
       el.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.jump;
@@ -705,6 +715,99 @@
       const cs = document.getElementById('cardSearch');
       cs.addEventListener('input', e => { cardQ = e.target.value; renderCards(); });
       if (cardQ) { cs.focus(); cs.setSelectionRange(cardQ.length, cardQ.length); }
+    }
+
+    function renderRemoved() {
+      const rem = DATA.removed || {};
+      const bundles = rem.bundles || [];
+      const bgm = rem.bgm || [];
+      const spByCat = rem.sprites || {};
+      const spEntries = Object.entries(spByCat).filter(([, arr]) => arr && arr.length);
+      const spTotal = spEntries.reduce((s, [, a]) => s + a.length, 0);
+      const strByCat = rem.strings || {};
+      const strEntries = Object.entries(strByCat).filter(([, arr]) => arr && arr.length);
+      const strTotal = strEntries.reduce((s, [, a]) => s + a.length, 0);
+      const grandTotal = bundles.length + bgm.length + spTotal + strTotal;
+
+      const el = document.getElementById('panel-removed');
+      if (!grandTotal) {
+        el.innerHTML = `<div class="soft-card" style="text-align:center;color:var(--text-muted);padding:36px">Nothing was removed in this patch.</div>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <section class="hero" style="margin-bottom:16px">
+          <div class="hero-top">
+            <h2 class="hero-title" style="font-size:20px">Removed from Game</h2>
+            <span class="sec-count">${grandTotal} total</span>
+          </div>
+          <div class="hero-sub">${bundles.length} bundles · ${bgm.length} BGM tracks · ${spTotal} UI sprites · ${strTotal} strings</div>
+        </section>
+
+        ${bundles.length ? `
+          <details open class="cat-group">
+            <summary class="cat-summary">
+              <span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Asset Bundles <span class="sec-count">${bundles.length}</span></span>
+              <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="text-list" style="margin-top:0">
+              ${bundles.map(b => `<button type="button" class="text-row" data-remcopy="${esc(b[0])}">
+                <span class="text-row-name" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px">${esc(b[0])}</span>
+                <span class="text-row-meta">${esc(b[1])} MB</span>
+              </button>`).join('')}
+            </div>
+          </details>` : ''}
+
+        ${bgm.length ? `
+          <details open class="cat-group">
+            <summary class="cat-summary">
+              <span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>BGM Tracks <span class="sec-count">${bgm.length}</span></span>
+              <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="text-list" style="margin-top:0">
+              ${bgm.map(track => `<button type="button" class="text-row" data-remcopy="${esc(track)}">
+                <span class="text-row-name" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px">${esc(track)}</span>
+                <span class="text-row-meta">Audio</span>
+              </button>`).join('')}
+            </div>
+          </details>` : ''}
+
+        ${spEntries.length ? spEntries.map(([cat, arr]) => `
+          <details open class="cat-group">
+            <summary class="cat-summary">
+              <span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Removed Sprites · ${esc(GAL_LABELS[cat] || cat)} <span class="sec-count">${arr.length}</span></span>
+              <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="text-list" style="margin-top:0">
+              ${arr.map(sp => `<button type="button" class="text-row" data-remcopy="${esc(sp)}">
+                <span class="text-row-name" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px">${esc(sp)}</span>
+                <span class="text-row-meta">Sprite</span>
+              </button>`).join('')}
+            </div>
+          </details>`).join('') : ''}
+
+        ${strEntries.map(([cat, arr]) => `
+          <details open class="cat-group">
+            <summary class="cat-summary">
+              <span class="cat-summary-left"><span class="dot" style="background:var(--accent-rose)"></span>Removed Strings · ${esc(cat)} <span class="sec-count">${arr.length}</span></span>
+              <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="text-list" style="margin-top:0">
+              ${arr.map((r, i) => `<button type="button" class="text-row" data-remstr-cat="${esc(cat)}" data-remstr-idx="${i}">
+                <span class="text-row-name">${esc(r[1])}</span>
+                <span class="text-row-meta">${esc(r[0])}</span>
+              </button>`).join('')}
+            </div>
+          </details>`).join('')}
+      `;
+
+      el.querySelectorAll('[data-remcopy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.remcopy)));
+      el.querySelectorAll('[data-remstr-idx]').forEach(b => b.addEventListener('click', () => {
+        const cat = b.dataset.remstrCat;
+        const row = (strByCat[cat] || [])[Number(b.dataset.remstrIdx)];
+        if (!row) return;
+        openModal({ key: row[0], name: row[1], lore: row[2] || '', cat: `Removed · ${cat}`, status: 'removed', sprite: '' });
+      }));
     }
 
     function renderMore() {
