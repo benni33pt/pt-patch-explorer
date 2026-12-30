@@ -360,7 +360,20 @@
   <script>
     const GAL_LABELS = {
       inhouseicon: 'Furniture Sprites',
-      itemicon: 'Items, Costumes, Pets & Vehicles',
+      cos_bup: 'Costumes · Outfits & Tops',
+      cos_haircos: 'Costumes · Headwear',
+      cos_hair: 'Costumes · Hair',
+      cos_facelook: 'Costumes · Faces',
+      cos_blow: 'Costumes · Bottoms',
+      cos_shoes: 'Costumes · Shoes',
+      cos_acc: 'Costumes · Accessories & Hand Items',
+      pkg_icons: 'Packages & Sets',
+      vehicle_icons: 'Vehicles',
+      pet_icons: 'Pets & Eggs',
+      box_icons: 'Draws & Boxes',
+      gathering_icons: 'Gathering',
+      item_misc: 'Tools, Bait & Misc Icons',
+      itemicon: 'Items & Misc Sprites',
       fish: 'Fish Sprites',
       insect: 'Critter Sprites',
       bird: 'Bird Sprites',
@@ -372,13 +385,81 @@
     };
 
     const CAT_BUCKETS = [
+      {
+        slug: 'costumes',
+        title: 'Costumes & Equip',
+        desc: 'Outfits, hair, headwear, faces, bottoms, shoes & accessories.',
+        cats: ['Costumes & Equip'],
+        groupBy: 'slot',
+        slotOrder: ['Outfits', 'Headwear', 'Hair', 'Faces', 'Bottoms', 'Shoes', 'Back', 'Face Acc.', 'Blush']
+      },
+      {
+        slug: 'furniture',
+        title: 'Furniture',
+        desc: 'Beds, seating, tables, partitions, decor, lighting & terrariums.',
+        cats: ['Furniture'],
+        groupBy: 'slot',
+        slotOrder: ['Beds', 'Chairs & Seating', 'Tables & Counters', 'Partitions, Doors & Storage', 'Decor, Lighting & Aquariums', 'Interactive & Bath', 'Outdoor & Parasols', 'Terrariums, Stands & Pet Fences', 'Wallpapers & Floors', 'My Home BGM']
+      },
       { slug: 'fish', title: 'Fish', desc: 'New & localized fish species.', cats: ['Fish'] },
-      { slug: 'furniture', title: 'Furniture', desc: 'Event decor, aquariums & home pieces.', cats: ['Furniture'] },
-      { slug: 'pets', title: 'Pets & Eggs', desc: 'New pets, eggs & companion variants.', cats: ['Pets & Eggs'] },
-      { slug: 'vehicles', title: 'Vehicles', desc: 'New land, water & flying mounts.', cats: ['Vehicles'] },
-      { slug: 'critters_farm', title: 'Critters, Birds & Farm', desc: 'Critters, birds, gathering items & farm seeds.', cats: ['Insects & Critters', 'Birds', 'My Farm Seeds & Crops', 'Ores & Gathering'] },
-      { slug: 'costumes_more', title: 'Costumes, Tools & Misc', desc: 'Outfits, hair, faces, rods, baits, draws, food, houses & badges.', cats: ['Tools & Hand Items', 'Gacha, Boxes & Event Items', 'Food & Dishes', 'Houses', 'Name Tags & Badges', 'Costumes & Equip', 'Sets & Packages', 'Dances & Emotes', 'NPCs'] }
+      {
+        slug: 'pets',
+        title: 'Pets & Eggs',
+        desc: 'New pets, eggs & companion variants.',
+        cats: ['Pets & Eggs'],
+        groupBy: 'slot',
+        slotOrder: ['Pets', 'Eggs']
+      },
+      {
+        slug: 'vehicles',
+        title: 'Vehicles',
+        desc: 'New land, water & flying mounts.',
+        cats: ['Vehicles'],
+        groupBy: 'slot',
+        slotOrder: ['Land', 'Water', 'Flying']
+      },
+      {
+        slug: 'critters_farm',
+        title: 'Critters, Birds & Farm',
+        desc: 'Critters, birds, gathering items, farm seeds & crops.',
+        cats: ['Insects & Critters', 'Birds', 'Ores & Gathering', 'My Farm Seeds & Crops'],
+        splitCats: { 'My Farm Seeds & Crops': ['Farm Seeds', 'Farm Crops'] }
+      },
+      {
+        slug: 'events_sets',
+        title: 'Draws, Passes & Sets',
+        desc: 'Draws, fortune cookies, season passes, currencies & sets.',
+        cats: ['Gacha, Boxes & Event Items', 'Sets & Packages'],
+        splitCats: { 'Gacha, Boxes & Event Items': ['Draws, Boxes & Cookies', 'Season Passes', 'Event Currencies', 'Wild Cards'] }
+      },
+      {
+        slug: 'houses_misc',
+        title: 'Houses, Tools & Misc',
+        desc: 'Houses, yard items, trophies, tools, food, badges, dances & NPCs.',
+        cats: ['Houses', 'Tools & Hand Items', 'Food & Dishes', 'Name Tags & Badges', 'Dances & Emotes', 'NPCs'],
+        splitCats: {
+          'Houses': ['Houses', 'Yard & Exterior', 'Contest Trophies'],
+          'Name Tags & Badges': ['Name Tags', 'Badges', 'Frames', 'Profiles']
+        }
+      }
     ];
+
+    function spriteGroupKey(sp, bundleCat) {
+      if (bundleCat !== 'itemicon') return bundleCat;
+      if (sp.startsWith('cos_icon_bup_')) return 'cos_bup';
+      if (sp.startsWith('cos_icon_haircos_')) return 'cos_haircos';
+      if (sp.startsWith('cos_icon_hair_')) return 'cos_hair';
+      if (sp.startsWith('cos_icon_facelook_')) return 'cos_facelook';
+      if (sp.startsWith('cos_icon_blow_')) return 'cos_blow';
+      if (sp.startsWith('cos_icon_shoes_')) return 'cos_shoes';
+      if (sp.startsWith('cos_icon_')) return 'cos_acc';
+      if (sp.startsWith('package_icon_')) return 'pkg_icons';
+      if (sp.startsWith('vehicle_icon_')) return 'vehicle_icons';
+      if (sp.startsWith('pet_icon_')) return 'pet_icons';
+      if (sp.startsWith('box_icon_')) return 'box_icons';
+      if (sp.startsWith('icon_gathering_')) return 'gathering_icons';
+      return 'item_misc';
+    }
 
     let PATCH_ID = '', DATA = null, ITEMS = [], SPRITE_TO_ITEM = new Map();
     let currentView = 'home';
@@ -452,7 +533,7 @@
       return `<svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>`;
     }
 
-    function renderArtAndRows(items) {
+    function renderArtAndRows(items, hideSlotMeta = false) {
       const visual = items.filter(x => !!x.sprite);
       const textOnly = items.filter(x => !x.sprite);
       return `
@@ -469,7 +550,7 @@
             ${textOnly.map(it => `
               <button type="button" class="clean-row" data-open="${esc(it.key)}">
                 <span class="row-name">${esc(it.name)}</span>
-                ${it.slot ? `<span class="row-meta">${esc(it.slot)}</span>` : ''}
+                ${!hideSlotMeta && it.slot ? `<span class="row-meta">${esc(it.slot)}</span>` : ''}
               </button>`).join('')}
           </div>` : ''}`;
     }
@@ -598,11 +679,16 @@
     }
 
     function renderSpritesView(app) {
-      const order = ['inhouseicon', 'fish', 'insect', 'myfarm', 'outhouseicon', 'eventcurrency', 'achievement', 'itemicon', 'bird', 'foodicon'];
+      const order = [
+        'inhouseicon', 'fish', 'insect', 'bird', 'myfarm', 'outhouseicon', 'eventcurrency', 'foodicon', 'achievement',
+        'cos_bup', 'cos_haircos', 'cos_hair', 'cos_facelook', 'cos_blow', 'cos_shoes', 'cos_acc',
+        'pkg_icons', 'vehicle_icons', 'pet_icons', 'box_icons', 'gathering_icons', 'item_misc'
+      ];
       const byCat = new Map();
       for (const [sp, cat] of DATA.gallery) {
-        if (!byCat.has(cat)) byCat.set(cat, []);
-        byCat.get(cat).push(sp);
+        const gKey = spriteGroupKey(sp, cat);
+        if (!byCat.has(gKey)) byCat.set(gKey, []);
+        byCat.get(gKey).push(sp);
       }
       const cats = [...order.filter(c => byCat.has(c)), ...[...byCat.keys()].filter(c => !order.includes(c))];
 
@@ -633,23 +719,51 @@
       }));
     }
 
+    function renderCollapsibleGroups(groups, hideSlotMeta = false) {
+      return groups.filter(g => g.items.length).map(g => `
+        <details class="cat-group">
+          <summary class="cat-summary"><span class="cat-summary-left">${esc(g.title)} <span class="sec-count">${g.items.length}</span></span>${chevSvg()}</summary>
+          ${renderArtAndRows(g.items, hideSlotMeta || g.hideSlotMeta)}
+        </details>`).join('');
+    }
+
+    function groupBySlot(arr, preferredOrder = []) {
+      const map = new Map();
+      for (const it of arr) {
+        const key = it.slot || 'Other';
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(it);
+      }
+      const ordered = [
+        ...preferredOrder.filter(k => map.has(k)),
+        ...[...map.keys()].filter(k => !preferredOrder.includes(k))
+      ];
+      return ordered.map(title => ({ title, items: map.get(title), hideSlotMeta: true }));
+    }
+
     function renderBucketView(app, slug) {
       const b = CAT_BUCKETS.find(x => x.slug === slug);
       if (!b) return navigate('home');
       const matching = ITEMS.filter(x => b.cats.includes(x.cat));
 
-      if (b.cats.length === 1) {
+      if (b.groupBy === 'slot') {
+        const groups = groupBySlot(matching, b.slotOrder || []);
+        app.innerHTML = backBar(b.title, `${matching.length}`) + (groups.length <= 1 ? renderArtAndRows(matching, true) : renderCollapsibleGroups(groups, true));
+      } else if (b.cats.length === 1) {
         app.innerHTML = backBar(b.title, `${matching.length}`) + renderArtAndRows(matching);
       } else {
-        app.innerHTML = backBar(b.title, `${matching.length}`) + b.cats.map(cat => {
+        const splitMap = b.splitCats || {};
+        const groups = [];
+        for (const cat of b.cats) {
           const arr = matching.filter(x => x.cat === cat);
-          if (!arr.length) return '';
-          return `
-            <details class="cat-group">
-              <summary class="cat-summary"><span class="cat-summary-left">${esc(cat)} <span class="sec-count">${arr.length}</span></span>${chevSvg()}</summary>
-              ${renderArtAndRows(arr)}
-            </details>`;
-        }).join('');
+          if (!arr.length) continue;
+          if (splitMap[cat]) {
+            groups.push(...groupBySlot(arr, splitMap[cat]));
+          } else {
+            groups.push({ title: cat, items: arr, hideSlotMeta: false });
+          }
+        }
+        app.innerHTML = backBar(b.title, `${matching.length}`) + renderCollapsibleGroups(groups);
       }
     }
 
@@ -780,7 +894,7 @@
       DATA = await res.json();
       ITEMS = DATA.items.map(r => ({
         key: r[0], name: r[1], lore: r[2], cat: DATA.cats[r[3]],
-        future: !!r[4], slot: r[5], sprite: (DATA.itemSprites || {})[r[0]] || ''
+        slot: r.length >= 6 ? r[5] : (r[4] || ''), sprite: (DATA.itemSprites || {})[r[0]] || ''
       }));
       SPRITE_TO_ITEM = new Map();
       for (const it of ITEMS) if (it.sprite && !SPRITE_TO_ITEM.has(it.sprite)) SPRITE_TO_ITEM.set(it.sprite, it);
