@@ -2,10 +2,10 @@
   "patchId": "patch_2026_12_28",
   "title": "Dec 28, 2026 Update",
   "fromLabel": "Dec 21, 2026",
-  "generatedAt": "2026-12-30T16:15:59.487Z",
+  "generatedAt": "2026-12-30T18:34:04.021Z",
   "counts": {
     "galleryIcons": 381,
-    "totalItems": 620,
+    "totalItems": 619,
     "albums": 16,
     "bgmAdded": 3,
     "remBgm": 2,
@@ -18,20 +18,20 @@
   "byCat": {
     "Gacha, Boxes & Event Items": 29,
     "NPCs": 19,
-    "Furniture": 98,
-    "Costumes & Equip": 250,
+    "Furniture": 104,
+    "Costumes & Equip": 253,
     "Vehicles": 15,
-    "Houses": 14,
+    "Houses": 8,
     "Pets & Eggs": 26,
     "Sets & Packages": 15,
     "Food & Dishes": 11,
-    "Tools & Hand Items": 15,
+    "Tools & Hand Items": 12,
     "Insects & Critters": 22,
     "Ores & Gathering": 26,
     "Birds": 5,
     "Fish": 30,
     "Name Tags & Badges": 17,
     "My Farm Seeds & Crops": 26,
-    "Dances & Emotes": 2
+    "Dances & Emotes": 1
   }
 }
