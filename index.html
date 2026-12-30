@@ -404,7 +404,7 @@
       }
       document.getElementById('mTitle').textContent = item.name;
       const origKo = (DATA.ko && item.key && DATA.ko[item.key]) ? DATA.ko[item.key] : null;
-      const tag = item.future ? 'Future · Translated from Korean' : item.removed ? 'Removed' : '';
+      const tag = origKo ? 'Translated from Korean' : item.removed ? 'Removed' : '';
       document.getElementById('mSub').textContent = [item.cat, item.slot, tag].filter(Boolean).join(' · ');
 
       const loreEl = document.getElementById('mLore');
@@ -499,8 +499,7 @@
 
       if (currentView === 'home') renderHome(app);
       else if (currentView === 'sprites') renderSpritesView(app);
-      else if (currentView.startsWith('now:')) renderBucketView(app, currentView.slice(4), false);
-      else if (currentView.startsWith('future:')) renderBucketView(app, currentView.slice(7), true);
+      else if (currentView.startsWith('cat:')) renderBucketView(app, currentView.slice(4));
       else if (currentView === 'cards') renderCardsView(app);
       else if (currentView === 'systems') renderSystemsView(app);
       else if (currentView === 'removed') renderRemovedView(app);
@@ -516,12 +515,10 @@
     }
 
     function renderHome(app) {
-      const nowItems = ITEMS.filter(x => !x.future);
-      const futureItems = ITEMS.filter(x => x.future);
       const remC = getRemovedCounts();
       const albumCount = Math.max(0, (DATA.albums || []).length - 1);
 
-      const nowCards = [
+      const cards = [
         {
           id: 'sprites',
           title: 'All New Sprites',
@@ -531,8 +528,8 @@
           featured: true
         },
         ...CAT_BUCKETS.map(b => {
-          const list = nowItems.filter(x => b.cats.includes(x.cat));
-          return list.length ? { id: 'now:' + b.slug, title: b.title, desc: b.desc, count: list.length, previews: pickSprites(list, 4) } : null;
+          const list = ITEMS.filter(x => b.cats.includes(x.cat));
+          return list.length ? { id: 'cat:' + b.slug, title: b.title, desc: b.desc, count: list.length, previews: pickSprites(list, 4) } : null;
         }).filter(Boolean),
         ...(albumCount > 0 ? [{
           id: 'cards',
@@ -557,11 +554,6 @@
         }] : [])
       ];
 
-      const futureCards = CAT_BUCKETS.map(b => {
-        const list = futureItems.filter(x => b.cats.includes(x.cat));
-        return list.length ? { id: 'future:' + b.slug, title: b.title, desc: b.desc, count: list.length, previews: pickSprites(list, 4) } : null;
-      }).filter(Boolean);
-
       const hubCard = c => `
         <button type="button" class="hub-card ${c.featured ? 'is-featured' : ''}" data-nav="${esc(c.id)}">
           <div>
@@ -579,9 +571,9 @@
 
       const hasKo = DATA.ko && Object.keys(DATA.ko).length > 0;
       const heroNotes = [];
-      if (hasKo) heroNotes.push('Unreleased items are translated from Korean game files (official English names may differ).');
+      if (hasKo) heroNotes.push('Some items are translated from Korean game files (official English names may differ).');
       heroNotes.push('Entries without icons appear as text-only.');
-      const barTotal = Math.max(1, nowItems.length + futureItems.length + remC.total);
+      const barTotal = Math.max(1, ITEMS.length + remC.total);
       app.innerHTML = `
         <section class="hero">
           <div class="hero-top">
@@ -589,25 +581,17 @@
             <span class="sec-count">since ${esc(DATA.meta.fromLabel)}</span>
           </div>
           <div class="hero-bar" aria-hidden="true">
-            ${nowItems.length ? `<span style="flex:${nowItems.length};background:var(--accent-mint)" title="This Update: ${nowItems.length}"></span>` : ''}
-            ${futureItems.length ? `<span style="flex:${futureItems.length};background:var(--accent-gold)" title="Future Stuff: ${futureItems.length}"></span>` : ''}
-            ${remC.total ? `<span style="flex:${Math.max(remC.total, Math.round(barTotal * 0.03))};background:var(--accent-rose)" title="Removed: ${remC.total}"></span>` : ''}
+            ${ITEMS.length ? `<span style="flex:${ITEMS.length};background:var(--accent-mint)" title="Added: ${ITEMS.length}"></span>` : ''}
+            ${remC.total ? `<span style="flex:${Math.max(remC.total, Math.round(barTotal * 0.04))};background:var(--accent-rose)" title="Removed: ${remC.total}"></span>` : ''}
           </div>
           <div class="hero-legend">
-            <span class="hero-stat"><span class="dot" style="background:var(--accent-mint)"></span><strong>${nowItems.length}</strong> This Update</span>
-            ${futureItems.length ? `<span class="hero-stat"><span class="dot" style="background:var(--accent-gold)"></span><strong>${futureItems.length}</strong> Future</span>` : ''}
+            <span class="hero-stat"><span class="dot" style="background:var(--accent-mint)"></span><strong>${ITEMS.length}</strong> Added</span>
             ${remC.total ? `<button type="button" class="hero-stat is-link" data-nav="removed"><span class="dot" style="background:var(--accent-rose)"></span><strong>${remC.total}</strong> Removed</button>` : ''}
           </div>
           <div class="hero-note">${heroNotes.join(' ')}</div>
         </section>
 
-        <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-mint)"></span>This Update</h2><span class="sec-count">Tap any section</span></div>
-        <div class="hub-grid">${nowCards.map(hubCard).join('')}</div>
-
-        ${futureCards.length ? `
-          <div class="sec-head"><h2 class="sec-title"><span class="dot" style="background:var(--accent-gold)"></span>Future Stuff (Datamined)</h2><span class="sec-count">${futureItems.length} items</span></div>
-          <div class="hub-grid">${futureCards.map(hubCard).join('')}</div>
-        ` : ''}
+        <div class="hub-grid">${cards.map(hubCard).join('')}</div>
       `;
 
       app.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.nav)));
@@ -649,16 +633,15 @@
       }));
     }
 
-    function renderBucketView(app, slug, isFuture) {
+    function renderBucketView(app, slug) {
       const b = CAT_BUCKETS.find(x => x.slug === slug);
       if (!b) return navigate('home');
-      const matching = ITEMS.filter(x => x.future === isFuture && b.cats.includes(x.cat));
-      const title = isFuture ? `Future · ${b.title}` : b.title;
+      const matching = ITEMS.filter(x => b.cats.includes(x.cat));
 
       if (b.cats.length === 1) {
-        app.innerHTML = backBar(title, `${matching.length}`) + renderArtAndRows(matching);
+        app.innerHTML = backBar(b.title, `${matching.length}`) + renderArtAndRows(matching);
       } else {
-        app.innerHTML = backBar(title, `${matching.length}`) + b.cats.map(cat => {
+        app.innerHTML = backBar(b.title, `${matching.length}`) + b.cats.map(cat => {
           const arr = matching.filter(x => x.cat === cat);
           if (!arr.length) return '';
           return `
